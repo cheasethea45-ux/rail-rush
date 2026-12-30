@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rail Rush — Endless Runner</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Rail Rush endless runner game"></canvas>
+
+    <!-- Active Gameplay HUD -->
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-left">
+          <button id="pause-btn" class="icon-btn" type="button" title="Pause (P / Esc)" aria-label="Pause game">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4.5" height="16" rx="1.5" />
+              <rect x="13.5" y="4" width="4.5" height="16" rx="1.5" />
+            </svg>
+          </button>
+          <button id="mute-btn" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle sound">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M19 5a9.5 9.5 0 0 1 0 14" />
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+          <div id="hoverboard-pill" class="hud-pill board-pill" title="Activate Hoverboard (Space / Double-tap)">
+            <span class="pill-badge board-badge">BOARD</span>
+            <span id="board-count">3</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-pill coin-pill">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="coin-value">0</span>
+          </div>
+          <div class="score-stack">
+            <div class="score-row">
+              <span id="multiplier-badge" class="mult-badge">x1</span>
+              <span id="score-value" class="score-value">0</span>
+            </div>
+            <div class="best-mini"><span id="dist-value">0m</span> • BEST <span id="best-value">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Power-up Bars -->
+      <div id="powerup-stack" class="powerup-stack"></div>
+
+      <!-- Stumble Warning Pill -->
+      <div id="danger-banner" class="danger-banner hidden">GUARD CLOSE!</div>
+    </div>
+
+    <!-- Floating Touch Controls Bar (small mobile helper) -->
+    <div id="board-fab-wrap" class="board-fab-wrap hidden">
+      <button id="board-fab" class="board-fab" type="button" aria-label="Use Hoverboard">
+        ⚡ BOARD (<span id="board-fab-count">3</span>)
+      </button>
+    </div>
+
+    <!-- Title / Start Overlay -->
+    <div id="start-overlay" class="overlay">
+      <div class="title-card">
+        <div class="logo-wrap">
+          <div class="logo-tag">CITY SUBWAY RUNNER</div>
+          <h1 class="game-logo">
+            <span class="logo-rail">RAIL</span>
+            <span class="logo-rush">RUSH</span>
+          </h1>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-chip">
+            <span class="stat-label">BEST SCORE</span>
+            <span id="menu-best" class="stat-num">0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">BANK COINS</span>
+            <span id="menu-coins" class="stat-num gold">0</span>
+          </div>
+        </div>
+
+        <div class="start-btn-row">
+          <button id="play-btn" class="cta-btn" type="button">
+            <span>PLAY</span>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </button>
+          <button id="shop-btn" class="sec-btn style-btn" type="button" aria-label="Change character or ski board">
+            <span>STYLE</span>
+            <span class="style-sub">HERO &amp; SKI</span>
+          </button>
+        </div>
+
+        <div id="equipped-preview" class="equipped-preview">
+          <span>Hero: <strong id="eq-char-name">Jake</strong></span>
+          <span class="eq-dot">•</span>
+          <span>Board: <strong id="eq-board-name">Mint Glide</strong></span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="ctrl"><kbd>←</kbd><kbd>→</kbd><span>Lane</span></div>
+          <div class="ctrl"><kbd>↑</kbd><span>Jump</span></div>
+          <div class="ctrl"><kbd>↓</kbd><span>Roll</span></div>
+          <div class="ctrl"><kbd>Space</kbd><span>Board</span></div>
+        </div>
+        <div class="touch-hint">Touch / Mouse: Swipe to dodge, jump &amp; roll • Double-tap for Hoverboard</div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="modal-stats">
+          <div><span>SCORE</span><strong id="pause-score">0</strong></div>
+          <div><span>COINS</span><strong id="pause-coins">0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="resume-btn" class="cta-btn" type="button">RESUME</button>
+          <button id="restart-pause-btn" class="sec-btn" type="button">RESTART</button>
+          <button id="home-pause-btn" class="sec-btn subtle" type="button">MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div id="new-best-ribbon" class="new-best-ribbon hidden">NEW BEST!</div>
+        <h2 class="modal-title busted-title">BUSTED!</h2>
+        <p id="crash-reason" class="crash-reason">Caught by the inspector</p>
+
+        <div class="go-score-box">
+          <span class="go-label">SCORE</span>
+          <span id="go-score" class="go-score">0</span>
+        </div>
+
+        <div class="modal-stats three">
+          <div><span>BEST</span><strong id="go-best">0</strong></div>
+          <div><span>COINS</span><strong id="go-coins" class="gold">0</strong></div>
+          <div><span>DISTANCE</span><strong id="go-dist">0m</strong></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="retry-btn" class="cta-btn" type="button">
+            <span>RUN AGAIN</span>
+          </button>
+          <div class="go-sec-row">
+            <button id="shop-go-btn" class="sec-btn" type="button">STYLE / SKIS</button>
+            <button id="home-go-btn" class="sec-btn subtle" type="button">MENU</button>
+          </div>
+        </div>
+        <div class="retry-hint">Press <kbd>Enter</kbd> or <kbd>R</kbd> to restart instantly</div>
+      </div>
+    </div>
+
+    <!-- Characters & Boards / Skis Selector Overlay -->
+    <div id="shop-overlay" class="overlay hidden">
+      <div class="shop-card">
+        <div class="shop-head">
+          <h2 class="shop-title">GARAGE</h2>
+          <div class="hud-pill coin-pill shop-coin-pill">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="shop-coins">0</span>
+          </div>
+        </div>
+
+        <div class="shop-tabs" role="tablist">
+          <button id="tab-chars" class="shop-tab active" type="button" role="tab" aria-selected="true">CHARACTERS</button>
+          <button id="tab-boards" class="shop-tab" type="button" role="tab" aria-selected="false">BOARDS &amp; SKIS</button>
+        </div>
+
+        <div id="shop-grid" class="shop-grid"></div>
+
+        <div id="shop-msg" class="shop-msg">Pick your runner &amp; ski board — live preview below!</div>
+
+        <button id="shop-done-btn" class="cta-btn shop-done-btn" type="button">DONE</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js?v=3"></script>
+</body>
+</html>
