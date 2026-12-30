@@ -1,7 +1,7 @@
-import { SoundEngine } from "./audio.js?v=3";
-import { Renderer } from "./renderer.js?v=3";
-import { GameEngine } from "./engine.js?v=3";
-import { CHARACTERS, BOARDS, getCharById, getBoardById } from "./catalog.js?v=3";
+import { SoundEngine } from "./audio.js?v=4";
+import { Renderer } from "./renderer.js?v=4";
+import { GameEngine } from "./engine.js?v=4";
+import { CHARACTERS, BOARDS, getCharById, getBoardById } from "./catalog.js?v=4";
 
 const canvas = document.getElementById("game-canvas");
 const hud = document.getElementById("hud");
@@ -118,7 +118,7 @@ function renderShop() {
             ${visual}
           </div>
           <span class="item-name">${b.name}</span>
-          <span class="item-tag">${b.tag}</span>
+          <span class="item-skill">${b.skillLabel}</span>
           <span class="item-state ${stateCls}">${stateTxt}</span>
         </button>`;
     }).join("");
@@ -139,8 +139,8 @@ function renderShop() {
         const b = getBoardById(id);
         const ok = engine.selectOrBuyBoard(id);
         shopMsg.textContent = ok
-          ? `Equipped ${b.name} (${b.tag})!`
-          : `Need ${b.cost - engine.bankCoins} more coins to unlock ${b.name}.`;
+          ? `${b.name}: ${b.skillDesc}!`
+          : `Need ${b.cost - engine.bankCoins} more coins for ${b.name} (${b.skillLabel}).`;
       }
       syncOverlays();
       renderShop();
@@ -158,7 +158,7 @@ function openShop(defaultTab = "chars") {
   shopTab = defaultTab;
   shopMsg.textContent =
     defaultTab === "boards"
-      ? "Previewing your board/skis live on the runner below!"
+      ? `${getBoardById(engine.selectedBoard).name}: ${getBoardById(engine.selectedBoard).skillDesc}`
       : "Pick your runner & ski board — live preview below!";
   syncOverlays();
   renderShop();
@@ -220,16 +220,27 @@ function syncHUD() {
   boardFab.disabled = engine.boardCount <= 0 || p.hoverboardTimer > 0;
   boardFab.style.opacity = boardFab.disabled ? "0.45" : "1";
 
-  const boosted = p.multiplierTimer > 0;
+  const activeBoard = p.hoverboardTimer > 0 ? getBoardById(p.boardId) : null;
+  const boosted = p.multiplierTimer > 0 || Boolean(activeBoard && activeBoard.doubleScore);
   multBadge.textContent = boosted ? "x2" : "x1";
   multBadge.classList.toggle("boosted", boosted);
 
   const guardDanger = engine.mode === "playing" && engine.guard.closeTimer > 0.25 && engine.distance > 140;
   dangerBanner.classList.toggle("hidden", !guardDanger);
 
-  // Update active power-up progress bars cleanly
-  const active = PU_META.filter((m) => p[m.key] > 0.05);
-  const sig = active.map((a) => a.key).join(",");
+  // Update active power-up progress bars cleanly (including active board/ski skill name!)
+  const active = PU_META.filter((m) => p[m.key] > 0.05).map((m) => {
+    if (m.key === "hoverboardTimer" && activeBoard) {
+      return {
+        ...m,
+        max: activeBoard.duration || 28,
+        label: `${activeBoard.name} • ${activeBoard.skillLabel}`,
+        color: activeBoard.deck,
+      };
+    }
+    return m;
+  });
+  const sig = active.map((a) => `${a.key}:${a.label}`).join(",");
   if (sig !== lastPuSignature) {
     lastPuSignature = sig;
     powerupStack.innerHTML = active
@@ -287,7 +298,8 @@ tabBoards.addEventListener("click", () => {
   sound.unlock();
   sound.playClick();
   shopTab = "boards";
-  shopMsg.textContent = "Previewing your board/skis live on the runner below!";
+  const b = getBoardById(engine.selectedBoard);
+  shopMsg.textContent = `${b.name}: ${b.skillDesc}`;
   renderShop();
 });
 retryBtn.addEventListener("click", () => engine.startGame());

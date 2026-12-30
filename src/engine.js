@@ -1,6 +1,6 @@
 // Core endless runner simulation, collision physics, and fair pattern spawner
-import { LANE_WIDTH, TRAIN_HEIGHT, FAR_Z, WORLD_ZONE_LEN, WORLD_THEMES } from "./renderer.js?v=3";
-import { getCharById, getBoardById } from "./catalog.js?v=3";
+import { LANE_WIDTH, TRAIN_HEIGHT, FAR_Z, WORLD_ZONE_LEN, WORLD_THEMES } from "./renderer.js?v=4";
+import { getCharById, getBoardById } from "./catalog.js?v=4";
 
 const GRAVITY = -46;
 const JUMP_VEL = 15.8;
@@ -310,12 +310,14 @@ export class GameEngine {
     if (this.mode !== "playing") return;
     const p = this.player;
     if (p.hoverboardTimer > 0 || this.boardCount <= 0) return;
+    const board = getBoardById(p.boardId);
     this.boardCount--;
-    p.hoverboardTimer = 28;
+    p.hoverboardTimer = board.duration || 28;
+    p.hoverboardMax = p.hoverboardTimer;
     this.powerFlash = 0.65;
     this.sound.playBoardOn();
-    this._popup(p.x, p.y + 2.4, 0, "BOARD ON!", "#38d9a9", 1.15);
-    this._burst(p.x, p.y + 0.4, 0, "#38d9a9", 18, 6);
+    this._popup(p.x, p.y + 2.4, 0, `${board.skillLabel}!`, board.accent || "#38d9a9", 1.22);
+    this._burst(p.x, p.y + 0.4, 0, board.trailColor || "#38d9a9", 20, 6.2);
     this.onEvent("hud");
   }
 
@@ -341,14 +343,36 @@ export class GameEngine {
     if (this.mode !== "playing") return;
 
     const p = this.player;
+    const activeBoard = p.hoverboardTimer > 0 ? getBoardById(p.boardId) : null;
 
     // Gradually ramp up speed for exhilarating yet forgiving flow
     const targetSpeed = Math.min(MAX_SPEED, BASE_SPEED + this.distance * 0.0085);
     this.speed += (targetSpeed - this.speed) * Math.min(1, dt * 1.3);
-    const effectiveSpeed = p.jetpackTimer > 0 ? Math.min(MAX_SPEED + 10, this.speed * 1.28) : this.speed;
+    const boardSpeedMult = activeBoard ? (activeBoard.speedMult || 1) : 1;
+    const effectiveSpeed =
+      p.jetpackTimer > 0
+        ? Math.min(MAX_SPEED + 10, this.speed * 1.28)
+        : Math.min(MAX_SPEED + 10, this.speed * boardSpeedMult);
 
     const dz = effectiveSpeed * dt;
     this.distance += dz;
+
+    // Live snow-spray / golden / electric / neon wake particles while riding a board/skis!
+    if (activeBoard && Math.random() < (activeBoard.shape === "ski" ? 0.72 : 0.42)) {
+      const side = (Math.random() < 0.5 ? -1 : 1) * (activeBoard.shape === "ski" ? 0.28 : 0.36);
+      this.particles.push({
+        x: p.x + side + (Math.random() - 0.5) * 0.16,
+        y: p.y + 0.12,
+        z: -0.15,
+        vx: side * (1.2 + Math.random() * 1.4),
+        vy: 0.9 + Math.random() * 1.8,
+        vz: -2.2 - Math.random() * 1.5,
+        size: activeBoard.shape === "ski" ? 0.12 : 0.095,
+        color: activeBoard.trailColor || "#38d9a9",
+        life: 0.34,
+        maxLife: 0.34,
+      });
+    }
 
     // Announce background theme transitions (Sunny -> Sunset -> Neon Night -> Morning Dawn)
     const zoneIdx = Math.floor(this.distance / WORLD_ZONE_LEN) % WORLD_THEMES.length;
@@ -369,7 +393,8 @@ export class GameEngine {
     }
     p.squash *= Math.max(0, 1 - dt * 12);
 
-    const mult = p.multiplierTimer > 0 ? 2 : 1;
+    const hasBoardDouble = Boolean(activeBoard && activeBoard.doubleScore);
+    const mult = p.multiplierTimer > 0 || hasBoardDouble ? 2 : 1;
     this.score += dz * 1.4 * mult;
 
     // Decay screen FX & timers
@@ -421,8 +446,9 @@ export class GameEngine {
 
     for (const c of this.coinList) {
       c.z -= dz;
-      // Magnet smoothly pulls nearby coins right into player's chest
-      if (!c.collected && p.magnetTimer > 0 && c.z < 20 && c.z > -2) {
+      // Magnet (or Surf/Wing board skill!) pulls nearby coins right into player's chest
+      const hasMagnet = p.magnetTimer > 0 || Boolean(activeBoard && activeBoard.magnet);
+      if (!c.collected && hasMagnet && c.z < 20 && c.z > -2) {
         const dcx = p.x - c.x;
         const dcy = p.y + 1.0 - c.y;
         const dcz = -c.z;
@@ -467,18 +493,21 @@ export class GameEngine {
       }
 
       if (p.jumpBuffer > 0 && p.coyoteTimer > 0) {
-        const superJump = p.sneakersTimer > 0;
+        const superJump = p.sneakersTimer > 0 || Boolean(activeBoard && activeBoard.superJump);
         p.vy = superJump ? SUPER_JUMP_VEL : JUMP_VEL;
         p.y += 0.08;
         p.coyoteTimer = 0;
         p.jumpBuffer = 0;
         p.squash = 0.34;
         this.sound.playJump(superJump);
-        this._burst(p.x, p.supportY + 0.05, 0, superJump ? "#38d9a9" : "#fff3bf", 7, 3.2);
+        const burstCol = activeBoard && activeBoard.shape === "ski" ? "#a5d8ff" : superJump ? "#38d9a9" : "#fff3bf";
+        this._burst(p.x, p.supportY + 0.05, 0, burstCol, 8, 3.4);
       }
 
       if (p.y > p.supportY || p.vy > 0) {
-        p.vy += GRAVITY * dt;
+        // Cyber Wing board grants floaty low-gravity glide when falling!
+        const gravScale = activeBoard && activeBoard.glide && p.vy < 0 ? 0.45 : 1.0;
+        p.vy += GRAVITY * gravScale * dt;
         p.y += p.vy * dt;
         if (p.y < p.supportY) {
           p.y = p.supportY;
@@ -551,7 +580,8 @@ export class GameEngine {
       if (Math.abs(c.z) < 1.15 && Math.abs(c.x - p.x) < 1.18 && Math.abs(c.y - grabY) < 1.25) {
         c.collected = true;
         this.coins++;
-        this.score += 10 * (p.multiplierTimer > 0 ? 2 : 1);
+        const coinBoard = p.hoverboardTimer > 0 ? getBoardById(p.boardId) : null;
+        this.score += 10 * (p.multiplierTimer > 0 || (coinBoard && coinBoard.doubleScore) ? 2 : 1);
         this.sound.playCoin();
         this._burst(c.x, c.y, 0.2, "#ffd43b", 5, 3.6);
       }
@@ -646,17 +676,19 @@ export class GameEngine {
     const p = this.player;
     if (p.invulnTimer > 0) return;
 
-    // Hoverboard absorbs any crash and clears nearby threats!
+    // Hoverboard absorbs any crash and clears nearby threats (wider clear for Mint Glide!)
     if (p.hoverboardTimer > 0) {
+      const board = getBoardById(p.boardId);
+      const clearDist = board.saveClearDist || 14;
       p.hoverboardTimer = 0;
       p.invulnTimer = 1.4;
       this.shake = 0.7;
       this.flashAlpha = 0.5;
       this.sound.playBoardBreak();
-      this._burst(p.x, p.y + 0.8, 0.5, "#38d9a9", 24, 7.5);
-      this._popup(p.x, p.y + 2.4, 0, "SAVED!", "#38d9a9", 1.25);
+      this._burst(p.x, p.y + 0.8, 0.5, board.trailColor || "#38d9a9", 24, 7.5);
+      this._popup(p.x, p.y + 2.4, 0, "SAVED!", board.trailColor || "#38d9a9", 1.25);
       // Clear obstacles in immediate radius so player resumes cleanly
-      this.obstacles = this.obstacles.filter((o) => o.zEnd < -2 || o.zStart > 14);
+      this.obstacles = this.obstacles.filter((o) => o.zEnd < -2 || o.zStart > clearDist);
       this.onEvent("hud");
       return;
     }

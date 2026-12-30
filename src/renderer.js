@@ -1,5 +1,5 @@
 // Sunlit cel-shaded 3D perspective projection renderer on Canvas 2D
-import { getCharById, getBoardById } from "./catalog.js?v=3";
+import { getCharById, getBoardById } from "./catalog.js?v=4";
 
 export const LANE_WIDTH = 2.6;
 export const TRAIN_HEIGHT = 2.95;
@@ -1198,7 +1198,8 @@ export class Renderer {
     const isAir = player.y > player.supportY + 0.15;
     const isJet = player.jetpackTimer > 0;
     const hasBoard = player.hoverboardTimer > 0 || (mode === "menu" && previewBoard);
-    const hasShoes = player.sneakersTimer > 0;
+    const hasShoes = player.sneakersTimer > 0 || (player.hoverboardTimer > 0 && board.superJump);
+    const hasMagnet = player.magnetTimer > 0 || (player.hoverboardTimer > 0 && board.magnet);
     const squash = player.squash || 0;
     const isMenu = mode === "menu";
 
@@ -1215,8 +1216,8 @@ export class Renderer {
       this._drawBoard(board, s, time, player.vx, lw);
     }
 
-    // Magnet aura ring when active
-    if (player.magnetTimer > 0) {
+    // Magnet aura ring when active (power-up or board/surf magnet skill)
+    if (hasMagnet) {
       c.strokeStyle = "rgba(255, 107, 107, 0.58)";
       c.lineWidth = Math.max(1.5, 0.05 * s);
       const mr = (0.98 + Math.sin(time * 12) * 0.1) * s;

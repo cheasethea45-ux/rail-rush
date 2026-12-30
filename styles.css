@@ -849,6 +849,16 @@ kbd {
   font-weight: 700;
 }
 
+.item-skill {
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #74c0fc;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.1;
+}
+
 .item-state {
   font-size: 9px;
   font-weight: 900;
