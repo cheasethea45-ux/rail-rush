@@ -336,12 +336,12 @@ body {
   display: inline-block;
   padding: 3px 12px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ff6b6b, #ffa94d);
+  background: linear-gradient(90deg, #2b8a3e, #f59f00);
   color: #fff;
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 2px;
-  border: 2px solid #fff;
+  border: 2px solid #fff3bf;
   margin-bottom: 4px;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
 }

@@ -1,6 +1,6 @@
 // Core endless runner simulation, collision physics, and fair pattern spawner
-import { LANE_WIDTH, TRAIN_HEIGHT, FAR_Z, WORLD_ZONE_LEN, WORLD_THEMES } from "./renderer.js?v=4";
-import { getCharById, getBoardById } from "./catalog.js?v=4";
+import { LANE_WIDTH, TRAIN_HEIGHT, FAR_Z, WORLD_ZONE_LEN, WORLD_THEMES } from "./renderer.js?v=5";
+import { getCharById, getBoardById } from "./catalog.js?v=5";
 
 const GRAVITY = -46;
 const JUMP_VEL = 15.8;
@@ -712,10 +712,10 @@ export class GameEngine {
 
     this._gameOver(
       source === "train"
-        ? "Slammed into an express train!"
+        ? "Crashed into a temple block / river raft!"
         : source === "overhead sign"
-          ? "Bonked the overhead barrier!"
-          : "Tripped straight into the barrier!"
+          ? "Bonked a hanging Ta Prohm branch!"
+          : "Tripped over a mossy jungle log!"
     );
   }
 

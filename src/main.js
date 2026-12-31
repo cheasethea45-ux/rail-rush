@@ -1,7 +1,7 @@
-import { SoundEngine } from "./audio.js?v=4";
-import { Renderer } from "./renderer.js?v=4";
-import { GameEngine } from "./engine.js?v=4";
-import { CHARACTERS, BOARDS, getCharById, getBoardById } from "./catalog.js?v=4";
+import { SoundEngine } from "./audio.js?v=5";
+import { Renderer } from "./renderer.js?v=5";
+import { GameEngine } from "./engine.js?v=5";
+import { CHARACTERS, BOARDS, getCharById, getBoardById } from "./catalog.js?v=5";
 
 const canvas = document.getElementById("game-canvas");
 const hud = document.getElementById("hud");

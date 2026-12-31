@@ -176,8 +176,10 @@ export class SoundEngine {
   }
 
   playHorn() {
-    this._tone("sawtooth", 246.94, 240, 0.28, 0.14);
-    this._tone("sawtooth", 311.13, 305, 0.28, 0.12);
+    // Deep resonant temple gong warning for oncoming river rafts/stone blocks
+    this._tone("sine", 146.83, 142, 0.65, 0.24);
+    this._tone("triangle", 220, 215, 0.5, 0.14, 0.02);
+    this._tone("sine", 293.66, 286, 0.36, 0.08, 0.04);
   }
 
   playClick() {

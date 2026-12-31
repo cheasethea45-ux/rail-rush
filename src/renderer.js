@@ -1,5 +1,5 @@
 // Sunlit cel-shaded 3D perspective projection renderer on Canvas 2D
-import { getCharById, getBoardById } from "./catalog.js?v=4";
+import { getCharById, getBoardById } from "./catalog.js?v=5";
 
 export const LANE_WIDTH = 2.6;
 export const TRAIN_HEIGHT = 2.95;
@@ -50,129 +50,143 @@ function fogColor(col, depth, start = 48, end = FAR_Z) {
   return `rgb(${nr},${ng},${nb})`;
 }
 
-// Dynamic world zones cycling smoothly every 120m (Sunny -> Sunset -> Neon Night -> Morning Dawn)
+// Dynamic Cambodian temple & jungle zones cycling smoothly every 120m
 export const WORLD_ZONE_LEN = 120;
 export const WORLD_THEMES = [
   {
-    name: "SUNNY CITY",
-    sky: ["#1c7ed6", "#4dabf7", "#a5d8ff", "#d8f2ff"],
-    fog: [176, 224, 248],
-    sunColor: "#fff9db",
-    sunGlow: "#ffe066",
-    sunY: 0.44,
-    cloud: "#ffffff",
-    bldg: "#6ba3c8",
-    bldgDark: "#5a93b9",
-    win: "#ccebff",
-    groundTop: "#85c7e8",
-    groundMid: "#6f8a99",
-    groundBot: "#4a5c68",
-    bedA: "#79746c",
-    bedB: "#68645d",
-    curbA: "#cfd4d8",
-    curbB: "#bfc6cb",
-    wallLA: "#d97a54",
-    wallLB: "#c76844",
-    wallRA: "#e08e5a",
-    wallRB: "#cf7948",
-    posterA: "#38d9a9",
-    posterB: "#ffd43b",
-    posterR: "#ff6b6b",
+    name: "ANGKOR WAT",
+    templeStyle: "angkor",
+    sky: ["#1f7a8c", "#4ea8c8", "#f7c873", "#ffe8b6"],
+    fog: [232, 212, 168],
+    sunColor: "#fff8db",
+    sunGlow: "#ffba42",
+    sunY: 0.56,
+    cloud: "#fff2d6",
+    bldg: "#4b382a",
+    bldgDark: "#38291e",
+    win: "#ffd479",
+    groundTop: "#5ea69e",
+    groundMid: "#2b6b59",
+    groundBot: "#1c4a38",
+    bedA: "#b59b78",
+    bedB: "#a18764",
+    stoneSeam: "#5c533c",
+    curbA: "#9b8c71",
+    curbB: "#82745a",
+    riverA: "#2a9d8f",
+    riverB: "#1f7a70",
+    ripple: "rgba(255, 244, 214, 0.36)",
+    bankA: "#3d7a47",
+    bankB: "#2f6338",
+    foliage: "#2d6a4f",
+    foliageHi: "#52b788",
     stars: 0,
     isNight: 0,
-    lampGlow: 0,
+    lampGlow: 0.25,
+    sunRays: 0.3,
   },
   {
-    name: "SUNSET BLVD",
-    sky: ["#3b2358", "#9c36b5", "#f76707", "#ffd8a8"],
-    fog: [242, 168, 128],
+    name: "TA PROHM",
+    templeStyle: "taprohm",
+    sky: ["#1b4332", "#2d6a4f", "#74c69d", "#d8f3dc"],
+    fog: [152, 206, 178],
+    sunColor: "#f1ffe7",
+    sunGlow: "#b7e4c7",
+    sunY: 0.46,
+    cloud: "#d8f3dc",
+    bldg: "#364034",
+    bldgDark: "#263024",
+    win: "#95d5b2",
+    groundTop: "#40916c",
+    groundMid: "#24573e",
+    groundBot: "#143625",
+    bedA: "#8d8a72",
+    bedB: "#78755f",
+    stoneSeam: "#385936",
+    curbA: "#7c8566",
+    curbB: "#646e50",
+    riverA: "#1e7a6d",
+    riverB: "#155e54",
+    ripple: "rgba(216, 243, 220, 0.32)",
+    bankA: "#246635",
+    bankB: "#1b4f28",
+    foliage: "#1b4332",
+    foliageHi: "#40916c",
+    stars: 0,
+    isNight: 0,
+    lampGlow: 0.4,
+    sunRays: 0.55,
+  },
+  {
+    name: "RIVER SUNSET",
+    templeStyle: "angkor",
+    sky: ["#3c1d4c", "#8f3459", "#e76f51", "#ffd194"],
+    fog: [232, 152, 114],
     sunColor: "#fff3bf",
     sunGlow: "#ff922b",
-    sunY: 0.72,
-    cloud: "#ffc9c9",
-    bldg: "#5f3d7a",
-    bldgDark: "#492c63",
-    win: "#ffe066",
-    groundTop: "#d08a7e",
-    groundMid: "#6f5670",
-    groundBot: "#3b2c44",
-    bedA: "#6b5a5c",
-    bedB: "#5a4a4e",
-    curbA: "#d8b4a0",
-    curbB: "#c49f8b",
-    wallLA: "#c25969",
-    wallLB: "#a84656",
-    wallRA: "#d96f55",
-    wallRB: "#be5b44",
-    posterA: "#ffe066",
-    posterB: "#ff8787",
-    posterR: "#74c0fc",
-    stars: 0.35,
+    sunY: 0.7,
+    cloud: "#ffcab0",
+    bldg: "#42273b",
+    bldgDark: "#2f1b2b",
+    win: "#ffcb6b",
+    groundTop: "#c26d6a",
+    groundMid: "#5c4352",
+    groundBot: "#2b202e",
+    bedA: "#9e7c66",
+    bedB: "#876754",
+    stoneSeam: "#4d3836",
+    curbA: "#8f6d5a",
+    curbB: "#785a49",
+    riverA: "#b55d6e",
+    riverB: "#7a3e54",
+    ripple: "rgba(255, 220, 150, 0.45)",
+    bankA: "#3d5238",
+    bankB: "#2d3d29",
+    foliage: "#283828",
+    foliageHi: "#4e6b42",
+    stars: 0.32,
     isNight: 0.3,
-    lampGlow: 0.55,
+    lampGlow: 0.72,
+    sunRays: 0.2,
   },
   {
-    name: "NEON NIGHT",
-    sky: ["#080d21", "#121c42", "#1e2e66", "#2f4380"],
-    fog: [34, 48, 96],
+    name: "ANGKOR NIGHT",
+    templeStyle: "taprohm",
+    sky: ["#091326", "#13294b", "#1d405e", "#2b586e"],
+    fog: [32, 58, 82],
     sunColor: "#f8f9fa",
     sunGlow: "#74c0fc",
-    sunY: 0.34,
-    cloud: "#334770",
-    bldg: "#142042",
-    bldgDark: "#0e1730",
-    win: "#38d9a9",
-    groundTop: "#22335e",
-    groundMid: "#1e2942",
-    groundBot: "#121829",
-    bedA: "#3a4052",
-    bedB: "#2e3344",
-    curbA: "#58627a",
-    curbB: "#495268",
-    wallLA: "#2c346b",
-    wallLB: "#232a57",
-    wallRA: "#3a2c6b",
-    wallRB: "#2e2257",
-    posterA: "#22b8cf",
-    posterB: "#f06595",
-    posterR: "#ffd43b",
+    sunY: 0.35,
+    cloud: "#2d4a66",
+    bldg: "#101b2e",
+    bldgDark: "#0b1220",
+    win: "#ffbe55",
+    groundTop: "#1f4259",
+    groundMid: "#132a38",
+    groundBot: "#0c1c24",
+    bedA: "#585f63",
+    bedB: "#484e52",
+    stoneSeam: "#243033",
+    curbA: "#4b5559",
+    curbB: "#3d464a",
+    riverA: "#16425b",
+    riverB: "#0f2e40",
+    ripple: "rgba(180, 228, 255, 0.28)",
+    bankA: "#1b3a30",
+    bankB: "#132b23",
+    foliage: "#0f2922",
+    foliageHi: "#235442",
     stars: 1.0,
     isNight: 1.0,
     lampGlow: 1.0,
-  },
-  {
-    name: "MORNING DAWN",
-    sky: ["#339af0", "#74c0fc", "#ffec99", "#ffd8a8"],
-    fog: [228, 224, 212],
-    sunColor: "#fff9db",
-    sunGlow: "#ffd43b",
-    sunY: 0.58,
-    cloud: "#fff4e6",
-    bldg: "#6c9bb0",
-    bldgDark: "#58859a",
-    win: "#fff3bf",
-    groundTop: "#b8d0c8",
-    groundMid: "#6f8e88",
-    groundBot: "#485f5e",
-    bedA: "#7b756b",
-    bedB: "#6a645b",
-    curbA: "#e3dcd2",
-    curbB: "#d1c9be",
-    wallLA: "#4ba39a",
-    wallLB: "#3d8b83",
-    wallRA: "#e8a87c",
-    wallRB: "#d19369",
-    posterA: "#ffd43b",
-    posterB: "#74c0fc",
-    posterR: "#69db7c",
-    stars: 0,
-    isNight: 0,
-    lampGlow: 0.15,
+    sunRays: 0,
   },
 ];
 
 function blendThemes(a, b, t) {
   return {
+    name: t < 0.5 ? a.name : b.name,
+    templeStyle: t < 0.5 ? a.templeStyle : b.templeStyle,
     sky: [0, 1, 2, 3].map((i) => lerpHex(a.sky[i], b.sky[i], t)),
     fog: lerpRgb(a.fog, b.fog, t),
     sunColor: lerpHex(a.sunColor, b.sunColor, t),
@@ -187,18 +201,20 @@ function blendThemes(a, b, t) {
     groundBot: lerpHex(a.groundBot, b.groundBot, t),
     bedA: lerpHex(a.bedA, b.bedA, t),
     bedB: lerpHex(a.bedB, b.bedB, t),
+    stoneSeam: lerpHex(a.stoneSeam, b.stoneSeam, t),
     curbA: lerpHex(a.curbA, b.curbA, t),
     curbB: lerpHex(a.curbB, b.curbB, t),
-    wallLA: lerpHex(a.wallLA, b.wallLA, t),
-    wallLB: lerpHex(a.wallLB, b.wallLB, t),
-    wallRA: lerpHex(a.wallRA, b.wallRA, t),
-    wallRB: lerpHex(a.wallRB, b.wallRB, t),
-    posterA: lerpHex(a.posterA, b.posterA, t),
-    posterB: lerpHex(a.posterB, b.posterB, t),
-    posterR: lerpHex(a.posterR, b.posterR, t),
+    riverA: lerpHex(a.riverA, b.riverA, t),
+    riverB: lerpHex(a.riverB, b.riverB, t),
+    ripple: t < 0.5 ? a.ripple : b.ripple,
+    bankA: lerpHex(a.bankA, b.bankA, t),
+    bankB: lerpHex(a.bankB, b.bankB, t),
+    foliage: lerpHex(a.foliage, b.foliage, t),
+    foliageHi: lerpHex(a.foliageHi, b.foliageHi, t),
     stars: a.stars + (b.stars - a.stars) * t,
     isNight: a.isNight + (b.isNight - a.isNight) * t,
     lampGlow: a.lampGlow + (b.lampGlow - a.lampGlow) * t,
+    sunRays: a.sunRays + (b.sunRays - a.sunRays) * t,
   };
 }
 
@@ -207,16 +223,16 @@ function getWorldTheme(distance) {
   const pos = (Math.max(0, distance) / WORLD_ZONE_LEN) % n;
   const i = Math.floor(pos);
   const frac = pos - i;
-  // Hold each theme clearly, then smoothly cross-fade over the last 25% of the zone
   const t = frac > 0.75 ? (frac - 0.75) / 0.25 : 0;
   return blendThemes(WORLD_THEMES[i], WORLD_THEMES[(i + 1) % n], t);
 }
 
+// Earthy ancient Khmer stone & jungle teakwood obstacle palettes
 const TRAIN_THEMES = {
-  blue: { body: "#1d73c9", side: "#15599e", roof: "#4da3ff", stripe: "#ffd43b", front: "#2180e0", sign: "#0e2b4d" },
-  red: { body: "#e03e3e", side: "#b52828", roof: "#ff7272", stripe: "#fff3bf", front: "#ed4a4a", sign: "#3d1111" },
-  teal: { body: "#0ca678", side: "#097f5c", roof: "#38d9a9", stripe: "#ffe066", front: "#12b886", sign: "#083328" },
-  orange: { body: "#f76707", side: "#cc5200", roof: "#ffa94d", stripe: "#fff9db", front: "#fd7e14", sign: "#471e03" },
+  blue: { body: "#7a8569", side: "#5e694f", roof: "#4f8a4c", stripe: "#c4a962", front: "#8c8266", moss: "#52b788", bark: false },
+  red: { body: "#8c5230", side: "#693b20", roof: "#5a9c52", stripe: "#d9a066", front: "#784426", moss: "#74c69d", bark: true },
+  teal: { body: "#9c8d6e", side: "#7a6d52", roof: "#468255", stripe: "#e0c27d", front: "#a89878", moss: "#69db7c", bark: false },
+  orange: { body: "#6e472b", side: "#52331d", roof: "#785233", stripe: "#b88b58", front: "#5e3b22", moss: "#52b788", bark: true },
 };
 
 const CITY_BUILDINGS = [
@@ -325,12 +341,12 @@ export class Renderer {
       this.shakeY = 0;
     }
 
-    // Compute smoothly cycling world theme (Sunny -> Sunset -> Neon Night -> Dawn)
+    // Compute smoothly cycling Cambodian temple & jungle theme
     this.theme = getWorldTheme(state.mode === "menu" ? 0 : distance);
     FOG_RGB = this.theme.fog;
 
     this.drawSkyAndCity(time, distance);
-    this.drawTrackEnvironment(distance);
+    this.drawTrackEnvironment(distance, time);
 
     // Draw flat track contact shadows first
     this.drawShadows(state);
@@ -385,7 +401,7 @@ export class Renderer {
 
     for (const item of items) {
       if (item.kind === "gantry") {
-        this.drawSingleGantry(item.data.z);
+        this.drawSingleGantry(item.data.z, time);
       } else if (item.kind === "obstacle") {
         const ob = item.data;
         if (ob.type === "train") this.drawTrain(ob, time);
@@ -424,13 +440,68 @@ export class Renderer {
     }
   }
 
+  _drawKhmerTower(cx, baseY, bw, bh, fill, accent) {
+    const c = this.ctx;
+    c.fillStyle = fill;
+    // Stepped lotus-bud Khmer prang silhouette
+    const tiers = 5;
+    for (let i = 0; i < tiers; i++) {
+      const f0 = i / tiers;
+      const f1 = (i + 1) / tiers;
+      const tw = bw * (1 - f0 * 0.56);
+      const th = bh / tiers;
+      const ty = baseY - f1 * bh;
+      c.beginPath();
+      c.roundRect(cx - tw * 0.5, ty, tw, th + 2, [tw * 0.24, tw * 0.24, 1, 1]);
+      c.fill();
+      if (accent && i < 3) {
+        c.fillStyle = accent;
+        c.fillRect(cx - tw * 0.48, ty + th - 2, tw * 0.96, 1.8);
+        c.fillStyle = fill;
+      }
+    }
+    // Lotus spire finial
+    c.beginPath();
+    c.moveTo(cx - bw * 0.12, baseY - bh + 2);
+    c.lineTo(cx, baseY - bh - bh * 0.22);
+    c.lineTo(cx + bw * 0.12, baseY - bh + 2);
+    c.closePath();
+    c.fill();
+  }
+
+  _drawPalmSilhouette(x, baseY, h, lean, color) {
+    const c = this.ctx;
+    const tx = x + lean * h;
+    const ty = baseY - h;
+    c.save();
+    c.strokeStyle = color;
+    c.lineWidth = Math.max(2.5, h * 0.055);
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(x, baseY);
+    c.quadraticCurveTo(x + lean * h * 0.35, baseY - h * 0.55, tx, ty);
+    c.stroke();
+    // Tropical fronds fanning out
+    const angles = [-2.6, -2.0, -1.25, -0.55, 0.15, 0.72];
+    c.lineWidth = Math.max(2, h * 0.032);
+    for (const a of angles) {
+      const fx = tx + Math.cos(a) * h * 0.42;
+      const fy = ty + Math.sin(a) * h * 0.22 + h * 0.14;
+      c.beginPath();
+      c.moveTo(tx, ty);
+      c.quadraticCurveTo(tx + Math.cos(a) * h * 0.22, ty + Math.sin(a) * h * 0.28, fx, fy);
+      c.stroke();
+    }
+    c.restore();
+  }
+
   drawSkyAndCity(time, distance) {
     const c = this.ctx;
     const w = this.width;
-    const hy = this.horizonY + 10;
+    const hy = this.horizonY + 12;
     const th = this.theme || WORLD_THEMES[0];
 
-    // Dynamic cycling sky gradient
+    // Dynamic Cambodian temple sky gradient
     const sky = c.createLinearGradient(0, 0, 0, hy + 40);
     sky.addColorStop(0, th.sky[0]);
     sky.addColorStop(0.5, th.sky[1]);
@@ -439,12 +510,12 @@ export class Renderer {
     c.fillStyle = sky;
     c.fillRect(0, 0, w, this.height);
 
-    // Twinkling stars at dusk/night
+    // Twinkling stars at dusk / Angkor Night
     if (th.stars > 0.02) {
       c.save();
-      for (let i = 0; i < 38; i++) {
-        const sx = ((i * 197 + 43) % 1000) / 1000 * w;
-        const sy = ((i * 131 + 17) % 1000) / 1000 * (hy * 0.86);
+      for (let i = 0; i < 42; i++) {
+        const sx = (((i * 197 + 43) % 1000) / 1000) * w;
+        const sy = (((i * 131 + 17) % 1000) / 1000) * (hy * 0.85);
         const tw = 0.45 + 0.55 * Math.sin(time * (2 + (i % 4)) + i * 1.7);
         c.globalAlpha = th.stars * tw * 0.9;
         c.fillStyle = i % 5 === 0 ? "#a5d8ff" : "#fff9db";
@@ -455,93 +526,188 @@ export class Renderer {
       c.restore();
     }
 
-    // Sun OR glowing Crescent Moon + atmospheric halo
-    const sunX = w * 0.76;
+    // Golden rising sun (behind Angkor Wat!) OR crescent moon
+    const sunX = w * 0.52;
     const sunY = hy * th.sunY;
-    const sunGlow = c.createRadialGradient(sunX, sunY, 8, sunX, sunY, 136);
+    const sunGlow = c.createRadialGradient(sunX, sunY, 10, sunX, sunY, 165);
     const [gr, gg, gb] = parseColorRgb(th.sunGlow);
     sunGlow.addColorStop(0, th.sunColor);
-    sunGlow.addColorStop(0.28, `rgba(${gr},${gg},${gb},0.55)`);
+    sunGlow.addColorStop(0.3, `rgba(${gr},${gg},${gb},0.58)`);
     sunGlow.addColorStop(1, `rgba(${gr},${gg},${gb},0)`);
     c.fillStyle = sunGlow;
     c.beginPath();
-    c.arc(sunX, sunY, 136, 0, Math.PI * 2);
+    c.arc(sunX, sunY, 165, 0, Math.PI * 2);
     c.fill();
     c.fillStyle = th.sunColor;
     c.beginPath();
-    c.arc(sunX, sunY, 26, 0, Math.PI * 2);
+    c.arc(sunX, sunY, 29, 0, Math.PI * 2);
     c.fill();
     if (th.isNight > 0.55) {
-      // Crisp crescent cutout for night moon
       c.fillStyle = th.sky[1];
       c.beginPath();
-      c.arc(sunX + 10, sunY - 6, 22, 0, Math.PI * 2);
+      c.arc(sunX + 10, sunY - 6, 24, 0, Math.PI * 2);
       c.fill();
     }
 
-    // Soft drifting clouds tinted to current time of day
+    // Soft golden jungle sunbeams streaming through the Ta Prohm canopy
+    if (th.sunRays > 0.05) {
+      c.save();
+      c.globalAlpha = th.sunRays * 0.18;
+      c.fillStyle = th.sunColor;
+      for (let i = 0; i < 4; i++) {
+        const rx = w * (0.12 + i * 0.24) + Math.sin(time * 0.4 + i) * 16;
+        c.beginPath();
+        c.moveTo(rx, 0);
+        c.lineTo(rx + 68, 0);
+        c.lineTo(rx - 30, hy + 20);
+        c.lineTo(rx - 120, hy + 20);
+        c.closePath();
+        c.fill();
+      }
+      c.restore();
+    }
+
+    // Soft drifting tropical clouds
     c.fillStyle = th.cloud;
-    c.globalAlpha = th.isNight > 0.6 ? 0.38 : 0.88;
+    c.globalAlpha = th.isNight > 0.6 ? 0.34 : 0.78;
     for (let i = 0; i < 6; i++) {
       const cx = (((i * 290 - time * (6 + (i % 3) * 2) - this.camX * 6) % (w + 260)) + (w + 260)) % (w + 260) - 130;
-      const cy = 44 + (i % 3) * 34;
+      const cy = 42 + (i % 3) * 30;
       const s = 0.75 + (i % 2) * 0.35;
       c.beginPath();
-      c.ellipse(cx, cy, 48 * s, 16 * s, 0, 0, Math.PI * 2);
+      c.ellipse(cx, cy, 48 * s, 15 * s, 0, 0, Math.PI * 2);
       c.fill();
       c.beginPath();
-      c.ellipse(cx - 24 * s, cy + 5 * s, 28 * s, 13 * s, 0, 0, Math.PI * 2);
+      c.ellipse(cx - 24 * s, cy + 5 * s, 28 * s, 12 * s, 0, 0, Math.PI * 2);
       c.fill();
       c.beginPath();
-      c.ellipse(cx + 26 * s, cy + 4 * s, 32 * s, 14 * s, 0, 0, Math.PI * 2);
+      c.ellipse(cx + 26 * s, cy + 4 * s, 32 * s, 13 * s, 0, 0, Math.PI * 2);
       c.fill();
     }
     c.globalAlpha = 1;
 
-    // Parallax city skyline silhouette shifting subtly with distance
     const shift = -this.camX * 8;
-    const cityScroll = (distance * 0.35) % (w * 0.14);
-    for (let idx = 0; idx < CITY_BUILDINGS.length; idx++) {
-      const b = CITY_BUILDINGS[idx];
-      const bx = w * 0.5 + b.u * w + shift - cityScroll * 0.15;
-      const bw = b.w * w;
-      const bh = b.h * this.height * 0.65;
-      const by = hy - bh;
-      c.fillStyle = idx % 2 === 0 ? th.bldg : th.bldgDark;
-      c.fillRect(bx, by, bw, bh + 30);
+    const tCenter = w * 0.5 + shift;
+    const templeCol = th.bldg;
+    const templeDark = th.bldgDark;
+    const litLine = th.isNight > 0.45 ? "rgba(255, 190, 85, 0.25)" : "rgba(255, 240, 190, 0.24)";
 
-      // Little rooftop accent
-      c.fillStyle = th.isNight > 0.5 ? "rgba(56,217,169,0.28)" : "rgba(255,255,255,0.22)";
-      c.fillRect(bx, by, bw, 4);
+    // Distant lush jungle mountain ridge
+    c.fillStyle = th.foliage;
+    c.beginPath();
+    c.moveTo(0, hy + 18);
+    for (let x = 0; x <= w; x += 48) {
+      const mound = Math.sin(x * 0.014 + 1.2) * 14 + Math.cos(x * 0.031) * 9 + 20;
+      c.lineTo(x, hy - mound);
+    }
+    c.lineTo(w, hy + 18);
+    c.closePath();
+    c.fill();
 
-      // Windows grid (bright warm/neon lights at sunset & night)
+    // ─── ICONIC ANGKOR WAT & TA PROHM SILHOUETTES ─────────────────────────────
+    const tBase = hy + 2;
+    const scale = clamp(w / 960, 0.55, 1.35);
+
+    if (th.templeStyle === "angkor") {
+      // Iconic Angkor Wat 5-tower lotus silhouette + tiered galleries!
+      c.fillStyle = templeDark;
+      c.fillRect(tCenter - 195 * scale, tBase - 22 * scale, 390 * scale, 26 * scale);
+      c.fillRect(tCenter - 145 * scale, tBase - 38 * scale, 290 * scale, 18 * scale);
+
+      // Subtle glowing colonnade doorway dots
       c.fillStyle = th.win;
-      const cols = Math.max(2, Math.floor(bw / 16));
-      const rows = Math.max(3, Math.floor(bh / 22));
-      for (let r = 0; r < rows; r++) {
-        for (let col = 0; col < cols; col++) {
-          if ((r * 7 + col * 3 + idx) % 4 === 0) continue;
-          const wx = bx + 6 + col * ((bw - 12) / cols);
-          const wy = by + 12 + r * 18;
-          c.fillRect(wx, wy, 5, 9);
-        }
+      c.globalAlpha = th.isNight > 0.35 ? 0.72 : 0.35;
+      for (let i = -8; i <= 8; i++) {
+        c.fillRect(tCenter + i * 20 * scale - 2.5 * scale, tBase - 14 * scale, 5 * scale, 9 * scale);
       }
+      c.globalAlpha = 1;
+
+      // 5 iconic lotus towers (outer left, inner left, tall center, inner right, outer right)
+      this._drawKhmerTower(tCenter - 150 * scale, tBase - 22 * scale, 46 * scale, 62 * scale, templeCol, litLine);
+      this._drawKhmerTower(tCenter - 78 * scale, tBase - 36 * scale, 56 * scale, 82 * scale, templeCol, litLine);
+      this._drawKhmerTower(tCenter, tBase - 38 * scale, 70 * scale, 114 * scale, templeDark, litLine);
+      this._drawKhmerTower(tCenter + 78 * scale, tBase - 36 * scale, 56 * scale, 82 * scale, templeCol, litLine);
+      this._drawKhmerTower(tCenter + 150 * scale, tBase - 22 * scale, 46 * scale, 62 * scale, templeCol, litLine);
+
+      // Flanking Cambodian sugar-palm trees framing Angkor Wat
+      this._drawPalmSilhouette(tCenter - 265 * scale, tBase + 6, 86 * scale, -0.14, templeDark);
+      this._drawPalmSilhouette(tCenter - 225 * scale, tBase + 4, 62 * scale, 0.12, th.foliage);
+      this._drawPalmSilhouette(tCenter + 235 * scale, tBase + 4, 78 * scale, -0.1, templeDark);
+      this._drawPalmSilhouette(tCenter + 280 * scale, tBase + 6, 68 * scale, 0.15, th.foliage);
+    } else {
+      // Ta Prohm Temple: crumbling sandstone sanctuary overgrown by giant silk-cotton roots!
+      c.fillStyle = templeDark;
+      c.fillRect(tCenter - 170 * scale, tBase - 30 * scale, 340 * scale, 34 * scale);
+      // Asymmetric ruined towers + moss canopy
+      this._drawKhmerTower(tCenter - 115 * scale, tBase - 28 * scale, 54 * scale, 74 * scale, templeCol, litLine);
+      this._drawKhmerTower(tCenter + 5 * scale, tBase - 30 * scale, 68 * scale, 96 * scale, templeDark, litLine);
+      this._drawKhmerTower(tCenter + 115 * scale, tBase - 26 * scale, 50 * scale, 64 * scale, templeCol, litLine);
+
+      // Massive silk-cotton tree canopy rising behind Ta Prohm
+      c.fillStyle = th.foliage;
+      for (const [ox, oy, rad] of [[-128, -94, 34], [-96, -108, 30], [18, -112, 38], [58, -96, 30], [130, -82, 34]]) {
+        c.beginPath();
+        c.arc(tCenter + ox * scale, tBase + oy * scale, rad * scale, 0, Math.PI * 2);
+        c.fill();
+      }
+      // Pale gnarled Ta Prohm roots cascading down over the temple stones!
+      c.save();
+      c.strokeStyle = th.isNight > 0.5 ? "#5c6d75" : "#a89878";
+      c.lineWidth = Math.max(2.5, 5.5 * scale);
+      c.lineCap = "round";
+      for (const rx of [-120, -102, 12, 28, 108]) {
+        c.beginPath();
+        c.moveTo(tCenter + rx * scale, tBase - 86 * scale);
+        c.bezierCurveTo(
+          tCenter + (rx - 14) * scale, tBase - 58 * scale,
+          tCenter + (rx + 18) * scale, tBase - 34 * scale,
+          tCenter + (rx + (rx > 0 ? 12 : -10)) * scale, tBase + 4
+        );
+        c.stroke();
+      }
+      c.restore();
+
+      // Framing jungle palms & canopy puffs
+      this._drawPalmSilhouette(tCenter - 255 * scale, tBase + 6, 90 * scale, 0.14, th.foliage);
+      this._drawPalmSilhouette(tCenter + 255 * scale, tBase + 6, 84 * scale, -0.14, th.foliage);
     }
 
-    // Distant ground band below horizon tinted by theme
+    // Distant shimmering moat & jungle ground band below horizon
     const gBand = c.createLinearGradient(0, hy - 2, 0, this.height);
     gBand.addColorStop(0, th.groundTop);
-    gBand.addColorStop(0.18, th.groundMid);
+    gBand.addColorStop(0.22, th.groundMid);
     gBand.addColorStop(1, th.groundBot);
     c.fillStyle = gBand;
     c.fillRect(0, hy, w, this.height - hy);
+
+    // Also gently drop a few unused city constants notice — clean forest/temple palette ready!
+    c.save();
+    c.globalAlpha = th.isNight > 0.5 ? 0.24 : 0.18;
+    c.fillStyle = templeDark;
+    c.fillRect(tCenter - 150 * scale, hy + 4, 300 * scale, 22);
+    c.fillStyle = th.sunGlow;
+    for (let i = 0; i < 6; i++) {
+      const rx = tCenter + Math.sin(time * 1.4 + i * 1.9) * 32 * scale;
+      c.fillRect(rx - (24 - i * 2) * scale, hy + 6 + i * 6, (48 - i * 4) * scale, 2.5);
+    }
+    c.restore();
   }
 
-  drawTrackEnvironment(distance) {
+  drawTrackEnvironment(distance, time = 0) {
     const zNear = this.camZ + 0.5;
     const th = this.theme || WORLD_THEMES[0];
+    const riverOuter = 9.2;
+    const bankOuter = 13.5;
 
-    // Ballast gravel bed
+    // ─── FLANKING EMERALD RIVERS (left & right of the ancient stone causeway) ─
+    this.worldQuad([-riverOuter, -0.18, zNear], [-TRACK_HALF_W, -0.18, zNear], [-TRACK_HALF_W, -0.18, FAR_Z], [-riverOuter, -0.18, FAR_Z], th.riverB);
+    this.worldQuad([TRACK_HALF_W, -0.18, zNear], [riverOuter, -0.18, zNear], [riverOuter, -0.18, FAR_Z], [TRACK_HALF_W, -0.18, FAR_Z], th.riverB);
+
+    // Lush mossy jungle banks rising beyond the rivers
+    this.worldQuad([-bankOuter, 0.22, zNear], [-riverOuter, -0.05, zNear], [-riverOuter, -0.05, FAR_Z], [-bankOuter, 0.22, FAR_Z], th.bankB);
+    this.worldQuad([riverOuter, -0.05, zNear], [bankOuter, 0.22, zNear], [bankOuter, 0.22, FAR_Z], [riverOuter, -0.05, FAR_Z], th.bankB);
+
+    // Base ancient laterite stone causeway (3 wide running lanes)
     this.worldQuad(
       [-TRACK_HALF_W, 0, zNear],
       [TRACK_HALF_W, 0, zNear],
@@ -550,15 +716,19 @@ export class Renderer {
       th.bedB
     );
 
-    // Subtle alternating track segments for speed depth
+    // Scrolling carved stone blocks, shimmering river ripples, lotus pads & jungle trees!
     const segLen = 5;
     const segOffset = distance % (segLen * 2);
     for (let z = -segOffset; z < FAR_Z; z += segLen) {
       const z0 = Math.max(zNear, z);
       const z1 = Math.min(FAR_Z, z + segLen);
       if (z1 <= z0) continue;
-      const even = Math.floor((z + distance + 0.01) / segLen) % 2 === 0;
-      const bedCol = fogColor(even ? th.bedA : th.bedB, (z0 + z1) * 0.5);
+      const midZ = (z0 + z1) * 0.5;
+      const panelIdx = Math.floor((z + distance + 0.01) / segLen);
+      const even = panelIdx % 2 === 0;
+
+      // Alternating weathered sandstone causeway flagstones
+      const bedCol = fogColor(even ? th.bedA : th.bedB, midZ);
       this.worldQuad(
         [-TRACK_HALF_W, 0, z0],
         [TRACK_HALF_W, 0, z0],
@@ -567,116 +737,182 @@ export class Renderer {
         bedCol
       );
 
-      // Raised concrete side curbs
-      const curbTop = fogColor(even ? th.curbA : th.curbB, (z0 + z1) * 0.5);
-      const curbSide = fogColor(even ? th.curbB : th.bedB, (z0 + z1) * 0.5);
-      // Left curb
-      this.worldQuad([-CURB_OUTER_W, 0.35, z0], [-TRACK_HALF_W, 0.35, z0], [-TRACK_HALF_W, 0.35, z1], [-CURB_OUTER_W, 0.35, z1], curbTop);
-      this.worldQuad([-TRACK_HALF_W, 0, z0], [-TRACK_HALF_W, 0.35, z0], [-TRACK_HALF_W, 0.35, z1], [-TRACK_HALF_W, 0, z1], curbSide);
-      // Right curb
-      this.worldQuad([TRACK_HALF_W, 0.35, z0], [CURB_OUTER_W, 0.35, z0], [CURB_OUTER_W, 0.35, z1], [TRACK_HALF_W, 0.35, z1], curbTop);
-      this.worldQuad([TRACK_HALF_W, 0, z0], [TRACK_HALF_W, 0.35, z0], [TRACK_HALF_W, 0.35, z1], [TRACK_HALF_W, 0, z1], curbSide);
+      // Animated shimmering river bands
+      const rivCol = fogColor(even ? th.riverA : th.riverB, midZ);
+      this.worldQuad([-riverOuter, -0.16, z0], [-TRACK_HALF_W, -0.16, z0], [-TRACK_HALF_W, -0.16, z1], [-riverOuter, -0.16, z1], rivCol);
+      this.worldQuad([TRACK_HALF_W, -0.16, z0], [riverOuter, -0.16, z0], [riverOuter, -0.16, z1], [TRACK_HALF_W, -0.16, z1], rivCol);
 
-      // Retaining city walls colored by active zone!
-      const wallColL = fogColor(even ? th.wallLA : th.wallLB, (z0 + z1) * 0.5);
-      const wallColR = fogColor(even ? th.wallRA : th.wallRB, (z0 + z1) * 0.5);
-      const wallH = 3.5;
-      this.worldQuad([-CURB_OUTER_W, 0.35, z0], [-CURB_OUTER_W, wallH, z0], [-CURB_OUTER_W, wallH, z1], [-CURB_OUTER_W, 0.35, z1], wallColL);
-      this.worldQuad([CURB_OUTER_W, 0.35, z0], [CURB_OUTER_W, wallH, z0], [CURB_OUTER_W, wallH, z1], [CURB_OUTER_W, 0.35, z1], wallColR);
+      // Soft scrolling light ripple streaks on the water
+      const ripShift = Math.sin(time * 2.2 + panelIdx * 1.4) * 0.45;
+      this.worldQuad([-7.1 + ripShift, -0.13, z0 + 1.1], [-5.4 + ripShift, -0.13, z0 + 1.1], [-5.3 + ripShift, -0.13, z0 + 1.65], [-7.0 + ripShift, -0.13, z0 + 1.65], th.ripple);
+      this.worldQuad([5.5 - ripShift, -0.13, z0 + 2.4], [7.2 - ripShift, -0.13, z0 + 2.4], [7.3 - ripShift, -0.13, z0 + 2.95], [5.6 - ripShift, -0.13, z0 + 2.95], th.ripple);
 
-      // Painted street-art / neon panel on wall
-      const panelIdx = Math.floor((z + distance + 0.01) / segLen);
-      if (panelIdx % 4 === 1) {
-        const poster = fogColor(panelIdx % 8 === 1 ? th.posterA : th.posterB, (z0 + z1) * 0.5);
-        this.worldQuad([-CURB_OUTER_W + 0.03, 1.0, z0 + 0.5], [-CURB_OUTER_W + 0.03, 2.7, z0 + 0.5], [-CURB_OUTER_W + 0.03, 2.7, z1 - 0.5], [-CURB_OUTER_W + 0.03, 1.0, z1 - 0.5], poster);
-        this.worldQuad([CURB_OUTER_W - 0.03, 1.0, z0 + 0.5], [CURB_OUTER_W - 0.03, 2.7, z0 + 0.5], [CURB_OUTER_W - 0.03, 2.7, z1 - 0.5], [CURB_OUTER_W - 0.03, 1.0, z1 - 0.5], fogColor(th.posterR, (z0 + z1) * 0.5));
+      // Floating green lily pads + pink lotus flowers (and warm glowing lanterns at dusk/night!)
+      if (panelIdx % 2 === 0 && midZ < 76) {
+        const side = panelIdx % 4 === 0 ? -1 : 1;
+        const lx = side * (5.65 + (Math.abs(panelIdx * 17) % 14) * 0.1);
+        const lp = this.project(lx, -0.12, midZ);
+        if (lp && lp.s > 4) {
+          const c = this.ctx;
+          c.fillStyle = fogColor("#2b8a3e", midZ);
+          c.beginPath();
+          c.ellipse(lp.x, lp.y, 0.58 * lp.s, 0.22 * lp.s, 0, 0, Math.PI * 2);
+          c.fill();
+          // Pink lotus blossom
+          c.fillStyle = th.lampGlow > 0.5 ? "#ffe066" : "#ff85a1";
+          c.beginPath();
+          c.arc(lp.x, lp.y - 0.08 * lp.s, Math.max(2, 0.17 * lp.s), 0, Math.PI * 2);
+          c.fill();
+          if (th.lampGlow > 0.35) {
+            const lg = c.createRadialGradient(lp.x, lp.y - 0.08 * lp.s, 1, lp.x, lp.y - 0.08 * lp.s, Math.max(6, 0.72 * lp.s));
+            lg.addColorStop(0, `rgba(255, 210, 100, ${0.65 * th.lampGlow})`);
+            lg.addColorStop(1, "rgba(255, 210, 100, 0)");
+            c.fillStyle = lg;
+            c.beginPath();
+            c.arc(lp.x, lp.y - 0.08 * lp.s, Math.max(6, 0.72 * lp.s), 0, Math.PI * 2);
+            c.fill();
+          }
+        }
       }
 
-      // Top coping trim
-      const trimCol = fogColor(th.isNight > 0.5 ? "#5c6bc0" : "#e9ecef", (z0 + z1) * 0.5);
-      this.worldQuad([-CURB_OUTER_W - 0.2, wallH, z0], [-CURB_OUTER_W + 0.25, wallH, z0], [-CURB_OUTER_W + 0.25, wallH, z1], [-CURB_OUTER_W - 0.2, wallH, z1], trimCol);
-      this.worldQuad([CURB_OUTER_W - 0.25, wallH, z0], [CURB_OUTER_W + 0.2, wallH, z0], [CURB_OUTER_W + 0.2, wallH, z1], [CURB_OUTER_W - 0.25, wallH, z1], trimCol);
+      // Carved mossy stone Naga bridge balustrade ledges lining both sides of causeway
+      const curbTop = fogColor(even ? th.curbA : th.curbB, midZ);
+      const curbSide = fogColor(even ? th.curbB : th.stoneSeam, midZ);
+      this.worldQuad([-TRACK_HALF_W - 0.45, 0.42, z0], [-TRACK_HALF_W + 0.02, 0.42, z0], [-TRACK_HALF_W + 0.02, 0.42, z1], [-TRACK_HALF_W - 0.45, 0.42, z1], curbTop);
+      this.worldQuad([-TRACK_HALF_W + 0.02, 0, z0], [-TRACK_HALF_W + 0.02, 0.42, z0], [-TRACK_HALF_W + 0.02, 0.42, z1], [-TRACK_HALF_W + 0.02, 0, z1], curbSide);
+      this.worldQuad([TRACK_HALF_W - 0.02, 0.42, z0], [TRACK_HALF_W + 0.45, 0.42, z0], [TRACK_HALF_W + 0.45, 0.42, z1], [TRACK_HALF_W - 0.02, 0.42, z1], curbTop);
+      this.worldQuad([TRACK_HALF_W - 0.02, 0, z0], [TRACK_HALF_W - 0.02, 0.42, z0], [TRACK_HALF_W - 0.02, 0.42, z1], [TRACK_HALF_W - 0.02, 0, z1], curbSide);
+
+      // Alternating lush bank patches
+      const bankCol = fogColor(even ? th.bankA : th.bankB, midZ);
+      this.worldQuad([-bankOuter, 0.24, z0], [-riverOuter, -0.02, z0], [-riverOuter, -0.02, z1], [-bankOuter, 0.24, z1], bankCol);
+      this.worldQuad([riverOuter, -0.02, z0], [bankOuter, 0.24, z0], [bankOuter, 0.24, z1], [riverOuter, -0.02, z1], bankCol);
+
+      // Towering jungle trees & mossy temple ruin pillars lining the outer river banks!
+      if (panelIdx % 2 === 0 && midZ > 2 && midZ < 92) {
+        for (const side of [-1, 1]) {
+          const tx = side * (9.55 + ((Math.abs(panelIdx * 13 + side * 5)) % 4) * 0.45);
+          const trunkCol = fogColor(even ? "#5c4028" : "#4a321f", midZ);
+          const leafCol = fogColor(even ? th.foliage : th.foliageHi, midZ);
+          const leafHi = fogColor(th.foliageHi, midZ);
+          const treeH = 4.4 + (Math.abs(panelIdx * 7) % 3) * 1.1;
+          const baseP = this.project(tx, 0.15, midZ);
+          const topP = this.project(tx, treeH, midZ);
+          if (baseP && topP) {
+            const c = this.ctx;
+            // Curved trunk
+            c.strokeStyle = trunkCol;
+            c.lineWidth = Math.max(3, 0.46 * baseP.s);
+            c.lineCap = "round";
+            c.beginPath();
+            c.moveTo(baseP.x, baseP.y);
+            c.quadraticCurveTo(baseP.x - side * 0.35 * baseP.s, (baseP.y + topP.y) * 0.5, topP.x, topP.y);
+            c.stroke();
+            // Full lush tropical canopy cluster
+            const cr = Math.max(6, 1.55 * topP.s);
+            c.fillStyle = leafCol;
+            c.beginPath();
+            c.arc(topP.x, topP.y, cr, 0, Math.PI * 2);
+            c.fill();
+            c.beginPath();
+            c.arc(topP.x - cr * 0.65, topP.y + cr * 0.18, cr * 0.72, 0, Math.PI * 2);
+            c.fill();
+            c.beginPath();
+            c.arc(topP.x + cr * 0.62, topP.y + cr * 0.2, cr * 0.72, 0, Math.PI * 2);
+            c.fill();
+            // Sunlit top leaf highlight
+            c.fillStyle = leafHi;
+            c.beginPath();
+            c.arc(topP.x - cr * 0.18, topP.y - cr * 0.26, cr * 0.58, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+      }
     }
 
-    // Wooden sleepers across all 3 lanes
-    const tieStep = 2.0;
-    const tieOffset = distance % tieStep;
-    for (let z = -tieOffset; z < 84; z += tieStep) {
+    // Subtle carved moss-filled stone seams dividing the 3 lanes (replaces steel railroad rails!)
+    const seamCol = th.stoneSeam;
+    for (const dividerX of [-LANE_WIDTH * 0.5, LANE_WIDTH * 0.5]) {
+      this.worldQuad(
+        [dividerX - 0.11, 0.02, zNear],
+        [dividerX + 0.11, 0.02, zNear],
+        [dividerX + 0.11, 0.02, FAR_Z],
+        [dividerX - 0.11, 0.02, FAR_Z],
+        seamCol
+      );
+      this.worldQuad(
+        [dividerX - 0.04, 0.03, zNear],
+        [dividerX + 0.04, 0.03, zNear],
+        [dividerX + 0.04, 0.03, FAR_Z],
+        [dividerX - 0.04, 0.03, FAR_Z],
+        "rgba(82, 183, 136, 0.48)"
+      );
+    }
+
+    // Subtle horizontal stone slab joints scrolling across the 3 lanes
+    const jointStep = 2.6;
+    const jointOffset = distance % jointStep;
+    for (let z = -jointOffset; z < 84; z += jointStep) {
       if (z < zNear) continue;
-      const tieCol = fogColor("#593f2b", z, 36, 92);
-      for (let lane = -1; lane <= 1; lane++) {
-        const lx = lane * LANE_WIDTH;
-        this.worldQuad(
-          [lx - 1.05, 0.01, z],
-          [lx + 1.05, 0.01, z],
-          [lx + 1.05, 0.01, z + 0.42],
-          [lx - 1.05, 0.01, z + 0.42],
-          tieCol
-        );
-      }
-    }
-
-    // Steel rails (2 per lane)
-    for (let lane = -1; lane <= 1; lane++) {
-      const lx = lane * LANE_WIDTH;
-      for (const side of [-0.74, 0.74]) {
-        this.worldQuad(
-          [lx + side - 0.09, 0.03, zNear],
-          [lx + side + 0.09, 0.03, zNear],
-          [lx + side + 0.09, 0.03, FAR_Z],
-          [lx + side - 0.09, 0.03, FAR_Z],
-          "#c7d2dc"
-        );
-        this.worldQuad(
-          [lx + side - 0.03, 0.035, zNear],
-          [lx + side + 0.03, 0.035, zNear],
-          [lx + side + 0.03, 0.035, FAR_Z],
-          [lx + side - 0.03, 0.035, FAR_Z],
-          "#ffffff"
-        );
-      }
-    }
-
-    // Yellow safety lane divider dots along curb edges
-    for (let z = -tieOffset; z < 72; z += 4) {
-      if (z < zNear) continue;
-      const yc = fogColor("#ffd43b", z, 34, 80);
-      this.worldQuad([-TRACK_HALF_W - 0.35, 0.36, z], [-TRACK_HALF_W - 0.1, 0.36, z], [-TRACK_HALF_W - 0.1, 0.36, z + 1.3], [-TRACK_HALF_W - 0.35, 0.36, z + 1.3], yc);
-      this.worldQuad([TRACK_HALF_W + 0.1, 0.36, z], [TRACK_HALF_W + 0.35, 0.36, z], [TRACK_HALF_W + 0.35, 0.36, z + 1.3], [TRACK_HALF_W + 0.1, 0.36, z + 1.3], yc);
+      const jc = fogColor(th.stoneSeam, z, 36, 92);
+      this.worldQuad(
+        [-TRACK_HALF_W + 0.08, 0.015, z],
+        [TRACK_HALF_W - 0.08, 0.015, z],
+        [TRACK_HALF_W - 0.08, 0.015, z + 0.14],
+        [-TRACK_HALF_W + 0.08, 0.015, z + 0.14],
+        jc
+      );
     }
   }
 
-  drawSingleGantry(z) {
+  drawSingleGantry(z, time = 0) {
+    // Mossy carved Khmer Temple Archway with hanging jungle vines & warm golden lanterns!
     const th = this.theme || WORLD_THEMES[0];
-    const poleCol = fogColor(th.isNight > 0.5 ? "#1f2b4d" : "#334e68", z, 44, FAR_Z);
-    const beamCol = fogColor(th.isNight > 0.5 ? "#2e3f6e" : "#486581", z, 44, FAR_Z);
-    const signCol = th.lampGlow > 0.35 ? "#69db7c" : fogColor("#2b8a3e", z, 44, FAR_Z);
-    // Left and right steel masts
-    this.worldQuad([-CURB_OUTER_W + 0.15, 0.3, z], [-CURB_OUTER_W + 0.52, 0.3, z], [-CURB_OUTER_W + 0.52, 7.6, z], [-CURB_OUTER_W + 0.15, 7.6, z], poleCol);
-    this.worldQuad([CURB_OUTER_W - 0.52, 0.3, z], [CURB_OUTER_W - 0.15, 0.3, z], [CURB_OUTER_W - 0.15, 7.6, z], [CURB_OUTER_W - 0.52, 7.6, z], poleCol);
-    // Crossbeam
-    this.worldQuad([-CURB_OUTER_W, 7.1, z], [CURB_OUTER_W, 7.1, z], [CURB_OUTER_W, 7.65, z], [-CURB_OUTER_W, 7.65, z], beamCol);
-    // Overhead signal lights per lane (glowing warmly at sunset/night)
-    for (let lane = -1; lane <= 1; lane++) {
+    const stoneCol = fogColor(th.isNight > 0.5 ? "#3b464d" : "#8f8166", z, 44, FAR_Z);
+    const stoneDark = fogColor(th.isNight > 0.5 ? "#263036" : "#6b5f48", z, 44, FAR_Z);
+    const mossCol = fogColor(th.foliageHi, z, 40, FAR_Z);
+    const pEdge = TRACK_HALF_W + 0.35;
+
+    // Carved stepped sandstone arch pillars
+    this.worldQuad([-pEdge - 0.72, 0, z], [-pEdge - 0.02, 0, z], [-pEdge - 0.02, 7.6, z], [-pEdge - 0.72, 7.6, z], stoneCol, stoneDark, 1);
+    this.worldQuad([pEdge + 0.02, 0, z], [pEdge + 0.72, 0, z], [pEdge + 0.72, 7.6, z], [pEdge + 0.02, 7.6, z], stoneCol, stoneDark, 1);
+
+    // Tiered Khmer lintel crossbeam & peaked crown
+    this.worldQuad([-pEdge - 1.0, 6.95, z], [pEdge + 1.0, 6.95, z], [pEdge + 1.0, 7.75, z], [-pEdge - 1.0, 7.75, z], stoneCol, stoneDark, 1.2);
+    this.worldQuad([-pEdge - 0.3, 7.75, z], [pEdge + 0.3, 7.75, z], [pEdge + 0.3, 8.25, z], [-pEdge - 0.3, 8.25, z], stoneDark);
+    this.worldQuad([-1.4, 8.25, z], [1.4, 8.25, z], [0.85, 9.05, z], [-0.85, 9.05, z], stoneCol);
+    // Lush moss caps on top of lintel
+    this.worldQuad([-pEdge - 0.8, 7.72, z - 0.02], [-pEdge + 1.4, 7.72, z - 0.02], [-pEdge + 1.4, 7.92, z - 0.02], [-pEdge - 0.8, 7.92, z - 0.02], mossCol);
+    this.worldQuad([pEdge - 1.4, 7.72, z - 0.02], [pEdge + 0.8, 7.72, z - 0.02], [pEdge + 0.8, 7.92, z - 0.02], [pEdge - 1.4, 7.92, z - 0.02], mossCol);
+
+    // Hanging jungle vines gently swaying + glowing golden temple lanterns!
+    for (const lane of [-1, 0, 1]) {
       const lx = lane * LANE_WIDTH;
-      const p = this.project(lx, 6.75, z);
-      if (p) {
-        if (th.lampGlow > 0.15 && z < 80) {
-          const rGlow = Math.max(6, 0.65 * p.s);
-          const lg = this.ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, rGlow);
-          lg.addColorStop(0, `rgba(105, 219, 124, ${0.55 * th.lampGlow})`);
-          lg.addColorStop(1, "rgba(105, 219, 124, 0)");
-          this.ctx.fillStyle = lg;
-          this.ctx.beginPath();
-          this.ctx.arc(p.x, p.y, rGlow, 0, Math.PI * 2);
-          this.ctx.fill();
-        }
-        this.ctx.fillStyle = poleCol;
-        this.ctx.fillRect(p.x - 0.36 * p.s, p.y - 0.25 * p.s, 0.72 * p.s, 0.5 * p.s);
-        this.ctx.fillStyle = signCol;
-        this.ctx.beginPath();
-        this.ctx.arc(p.x, p.y, Math.max(1.5, 0.16 * p.s), 0, Math.PI * 2);
-        this.ctx.fill();
+      const top = this.project(lx, 6.95, z);
+      const lamp = this.project(lx, 6.18, z);
+      if (top && lamp && top.s > 3) {
+        const c = this.ctx;
+        const sway = Math.sin(time * 2.1 + lane * 1.6 + z * 0.1) * 0.14 * lamp.s;
+        c.strokeStyle = mossCol;
+        c.lineWidth = Math.max(1.2, 0.07 * lamp.s);
+        c.beginPath();
+        c.moveTo(top.x - 0.6 * lamp.s, top.y);
+        c.quadraticCurveTo(top.x - 0.55 * lamp.s + sway, top.y + 0.7 * lamp.s, top.x - 0.6 * lamp.s + sway * 1.3, top.y + 1.45 * lamp.s);
+        c.stroke();
+
+        // Warm hanging lantern glow
+        const glowRad = Math.max(6, (0.45 + th.lampGlow * 0.55) * lamp.s);
+        const lg = c.createRadialGradient(lamp.x, lamp.y, 1, lamp.x, lamp.y, glowRad);
+        lg.addColorStop(0, `rgba(255, 224, 120, ${0.42 + th.lampGlow * 0.45})`);
+        lg.addColorStop(1, "rgba(255, 190, 70, 0)");
+        c.fillStyle = lg;
+        c.beginPath();
+        c.arc(lamp.x, lamp.y, glowRad, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#ffe066";
+        c.beginPath();
+        c.arc(lamp.x, lamp.y, Math.max(2, 0.18 * lamp.s), 0, Math.PI * 2);
+        c.fill();
       }
     }
   }
@@ -707,6 +943,7 @@ export class Renderer {
   }
 
   drawTrain(ob, time) {
+    // Forest & River obstacle: Mossy Ancient Temple Block OR Giant Teakwood Log / Moving River Raft!
     const theme = TRAIN_THEMES[ob.theme] || TRAIN_THEMES.blue;
     const cx = ob.lane * LANE_WIDTH;
     const xL = cx - TRAIN_HALF_W;
@@ -716,98 +953,111 @@ export class Renderer {
     if (z1 <= z0) return;
 
     const midZ = (z0 + z1) * 0.5;
-    const roofCol = fogColor(theme.roof, midZ);
+    const bodyCol = fogColor(theme.body, midZ);
     const sideCol = fogColor(theme.side, midZ);
-    const stripeCol = fogColor(theme.stripe, midZ);
+    const topCol = fogColor(theme.roof, midZ);
+    const bandCol = fogColor(theme.stripe, midZ);
     const frontCol = fogColor(theme.front, z0);
-    const signCol = fogColor(theme.sign, z0);
-    const underCol = fogColor("#1f2933", midZ);
+    const mossCol = fogColor(theme.moss, midZ);
+    const darkTrim = fogColor("#2b261c", midZ);
 
-    // Dark undercarriage shadow
-    this.worldQuad([xL + 0.08, 0.02, z0], [xR - 0.08, 0.02, z0], [xR - 0.08, 0.02, z1], [xL + 0.08, 0.02, z1], "rgba(12,18,26,0.5)");
+    // Contact shadow / dark water trough
+    this.worldQuad([xL + 0.08, 0.02, z0], [xR - 0.08, 0.02, z0], [xR - 0.08, 0.02, z1], [xL + 0.08, 0.02, z1], "rgba(10,20,16,0.52)");
 
-    // Draw visible inner side face depending on camera X
-    if (this.camX < xL) {
-      this.worldQuad([xL, 0.32, z0], [xL, TRAIN_HEIGHT - 0.15, z0], [xL, TRAIN_HEIGHT - 0.15, z1], [xL, 0.32, z1], sideCol, "#0e1d2e", 1);
-      this.worldQuad([xL - 0.01, 1.05, z0], [xL - 0.01, 1.38, z0], [xL - 0.01, 1.38, z1], [xL - 0.01, 1.05, z1], stripeCol);
-      this.worldQuad([xL, 0.05, z0], [xL, 0.34, z0], [xL, 0.34, z1], [xL, 0.05, z1], underCol);
-      // Side windows
-      const winCol = fogColor("#a5d8ff", midZ);
-      for (let wz = ob.zStart + 1.4; wz < ob.zEnd - 1.2; wz += 2.6) {
-        if (wz < z0 || wz + 1.7 > z1) continue;
-        this.worldQuad([xL - 0.02, 1.62, wz], [xL - 0.02, 2.38, wz], [xL - 0.02, 2.38, wz + 1.65], [xL - 0.02, 1.62, wz + 1.65], winCol, "#132236", 1);
+    // Visible inner side face (carved stone courses OR rough bark stripes!)
+    const drawSide = (sx, outward) => {
+      this.worldQuad([sx, 0.05, z0], [sx, TRAIN_HEIGHT - 0.14, z0], [sx, TRAIN_HEIGHT - 0.14, z1], [sx, 0.05, z1], sideCol, darkTrim, 1);
+      // Carved golden frieze or bark groove band
+      this.worldQuad([sx + outward * 0.01, 1.05, z0], [sx + outward * 0.01, 1.38, z0], [sx + outward * 0.01, 1.38, z1], [sx + outward * 0.01, 1.05, z1], bandCol);
+      // Alternating stone masonry joints / bark lines & moss patches
+      for (let wz = ob.zStart + 1.6; wz < ob.zEnd - 1.2; wz += 2.8) {
+        if (wz < z0 || wz + 1.5 > z1) continue;
+        if (theme.bark) {
+          this.worldQuad([sx + outward * 0.02, 1.65, wz], [sx + outward * 0.02, 2.02, wz], [sx + outward * 0.02, 2.02, wz + 1.9], [sx + outward * 0.02, 1.65, wz + 1.9], darkTrim);
+        } else {
+          this.worldQuad([sx + outward * 0.02, 1.56, wz], [sx + outward * 0.02, 2.38, wz], [sx + outward * 0.02, 2.38, wz + 1.6], [sx + outward * 0.02, 1.56, wz + 1.6], bodyCol, darkTrim, 0.9);
+          // Trailing vine tuft hanging off temple roof
+          this.worldQuad([sx + outward * 0.025, 2.25, wz + 0.3], [sx + outward * 0.025, TRAIN_HEIGHT - 0.12, wz + 0.3], [sx + outward * 0.025, TRAIN_HEIGHT - 0.12, wz + 1.1], [sx + outward * 0.025, 2.25, wz + 1.1], mossCol);
+        }
       }
-    } else if (this.camX > xR) {
-      this.worldQuad([xR, 0.32, z0], [xR, TRAIN_HEIGHT - 0.15, z0], [xR, TRAIN_HEIGHT - 0.15, z1], [xR, 0.32, z1], sideCol, "#0e1d2e", 1);
-      this.worldQuad([xR + 0.01, 1.05, z0], [xR + 0.01, 1.38, z0], [xR + 0.01, 1.38, z1], [xR + 0.01, 1.05, z1], stripeCol);
-      this.worldQuad([xR, 0.05, z0], [xR, 0.34, z0], [xR, 0.34, z1], [xR, 0.05, z1], underCol);
-      const winCol = fogColor("#a5d8ff", midZ);
-      for (let wz = ob.zStart + 1.4; wz < ob.zEnd - 1.2; wz += 2.6) {
-        if (wz < z0 || wz + 1.7 > z1) continue;
-        this.worldQuad([xR + 0.02, 1.62, wz], [xR + 0.02, 2.38, wz], [xR + 0.02, 2.38, wz + 1.65], [xR + 0.02, 1.62, wz + 1.65], winCol, "#132236", 1);
-      }
+    };
+
+    if (this.camX < xL) drawSide(xL, -1);
+    else if (this.camX > xR) drawSide(xR, 1);
+
+    // Mossy runnable top surface (stone terrace OR flattened river log deck!)
+    this.worldQuad([xL, TRAIN_HEIGHT, z0], [xR, TRAIN_HEIGHT, z0], [xR, TRAIN_HEIGHT, z1], [xL, TRAIN_HEIGHT, z1], topCol, mossCol, 1);
+    this.worldQuad([xL + 0.25, TRAIN_HEIGHT + 0.015, z0 + 0.3], [xR - 0.25, TRAIN_HEIGHT + 0.015, z0 + 0.3], [xR - 0.25, TRAIN_HEIGHT + 0.015, z1 - 0.3], [xL + 0.25, TRAIN_HEIGHT + 0.015, z1 - 0.3], fogColor(theme.stripe, midZ));
+
+    // Stepping stones / moss cushions on roof
+    for (let az = ob.zStart + 2.4; az < ob.zEnd - 2.0; az += 5.0) {
+      if (az < z0 || az + 1.3 > z1) continue;
+      this.worldQuad([cx - 0.55, TRAIN_HEIGHT + 0.07, az], [cx + 0.55, TRAIN_HEIGHT + 0.07, az], [cx + 0.55, TRAIN_HEIGHT + 0.07, az + 1.3], [cx - 0.55, TRAIN_HEIGHT + 0.07, az + 1.3], mossCol);
     }
 
-    // Roof top surface
-    this.worldQuad([xL, TRAIN_HEIGHT, z0], [xR, TRAIN_HEIGHT, z0], [xR, TRAIN_HEIGHT, z1], [xL, TRAIN_HEIGHT, z1], roofCol, "rgba(255,255,255,0.45)", 1);
-    // Subtle raised center strip & AC vents
-    const roofTrim = fogColor("#e9ecef", midZ);
-    this.worldQuad([xL + 0.3, TRAIN_HEIGHT + 0.01, z0 + 0.4], [xR - 0.3, TRAIN_HEIGHT + 0.01, z0 + 0.4], [xR - 0.3, TRAIN_HEIGHT + 0.01, z1 - 0.4], [xL + 0.3, TRAIN_HEIGHT + 0.01, z1 - 0.4], "rgba(255,255,255,0.22)");
-    for (let az = ob.zStart + 2.5; az < ob.zEnd - 2.2; az += 5.5) {
-      if (az < z0 || az + 1.4 > z1) continue;
-      this.worldQuad([cx - 0.45, TRAIN_HEIGHT + 0.08, az], [cx + 0.45, TRAIN_HEIGHT + 0.08, az], [cx + 0.45, TRAIN_HEIGHT + 0.08, az + 1.4], [cx - 0.45, TRAIN_HEIGHT + 0.08, az + 1.4], roofTrim);
-    }
-
-    // Front face (facing camera)
+    // Front face facing camera (carved stone lintel / wooden log rings / glowing torches on moving rafts!)
     if (ob.zStart >= this.camZ + 0.5) {
-      this.worldQuad([xL, 0.32, z0], [xR, 0.32, z0], [xR, TRAIN_HEIGHT, z0], [xL, TRAIN_HEIGHT, z0], frontCol, "#102033", 1.2);
-      // Lower bumper
-      this.worldQuad([xL - 0.03, 0.14, z0], [xR + 0.03, 0.14, z0], [xR + 0.03, 0.45, z0], [xL - 0.03, 0.45, z0], underCol);
-      // Bold stripe
-      this.worldQuad([xL, 1.05, z0 - 0.01], [xR, 1.05, z0 - 0.01], [xR, 1.38, z0 - 0.01], [xL, 1.38, z0 - 0.01], stripeCol);
-      // Destination sign
-      this.worldQuad([xL + 0.32, 2.52, z0 - 0.01], [xR - 0.32, 2.52, z0 - 0.01], [xR - 0.32, 2.8, z0 - 0.01], [xL + 0.32, 2.8, z0 - 0.01], signCol);
-      // Split windshield
-      const glass = fogColor("#c5f6fa", z0);
-      this.worldQuad([xL + 0.16, 1.56, z0 - 0.01], [cx - 0.07, 1.56, z0 - 0.01], [cx - 0.07, 2.38, z0 - 0.01], [xL + 0.16, 2.38, z0 - 0.01], glass, "#122033", 1.2);
-      this.worldQuad([cx + 0.07, 1.56, z0 - 0.01], [xR - 0.16, 1.56, z0 - 0.01], [xR - 0.16, 2.38, z0 - 0.01], [cx + 0.07, 2.38, z0 - 0.01], glass, "#122033", 1.2);
-      // Diagonal windshield glint
-      this.worldQuad([xL + 0.25, 1.65, z0 - 0.02], [xL + 0.44, 1.65, z0 - 0.02], [cx - 0.15, 2.3, z0 - 0.02], [cx - 0.35, 2.3, z0 - 0.02], "rgba(255,255,255,0.42)");
+      this.worldQuad([xL, 0.08, z0], [xR, 0.08, z0], [xR, TRAIN_HEIGHT, z0], [xL, TRAIN_HEIGHT, z0], frontCol, darkTrim, 1.3);
+      // Moss drape across top edge
+      this.worldQuad([xL - 0.02, TRAIN_HEIGHT - 0.36, z0 - 0.01], [xR + 0.02, TRAIN_HEIGHT - 0.36, z0 - 0.01], [xR + 0.02, TRAIN_HEIGHT + 0.02, z0 - 0.01], [xL - 0.02, TRAIN_HEIGHT + 0.02, z0 - 0.01], mossCol);
+      // Carved golden emblem band
+      this.worldQuad([xL + 0.12, 1.05, z0 - 0.01], [xR - 0.12, 1.05, z0 - 0.01], [xR - 0.12, 1.38, z0 - 0.01], [xL + 0.12, 1.38, z0 - 0.01], bandCol);
 
-      // Headlights (bright pulsing warm glow if moving!)
+      if (theme.bark) {
+        // Concentric wood-ring face on giant fallen teakwood logs!
+        const fp = this.project(cx, 1.65, z0 - 0.02);
+        if (fp && fp.s > 8) {
+          const c = this.ctx;
+          c.strokeStyle = bandCol;
+          c.lineWidth = Math.max(1.2, 0.06 * fp.s);
+          c.beginPath();
+          c.arc(fp.x, fp.y, 0.72 * fp.s, 0, Math.PI * 2);
+          c.stroke();
+          c.beginPath();
+          c.arc(fp.x, fp.y, 0.42 * fp.s, 0, Math.PI * 2);
+          c.stroke();
+        }
+      } else {
+        // Carved Angkor sandstone arch doorway motif
+        this.worldQuad([cx - 0.56, 1.5, z0 - 0.01], [cx + 0.56, 1.5, z0 - 0.01], [cx + 0.56, 2.48, z0 - 0.01], [cx - 0.56, 2.48, z0 - 0.01], darkTrim, bandCol, 1.2);
+        this.worldQuad([cx - 0.34, 1.62, z0 - 0.02], [cx + 0.34, 1.62, z0 - 0.02], [cx + 0.34, 2.34, z0 - 0.02], [cx - 0.34, 2.34, z0 - 0.02], fogColor("#382f22", z0));
+      }
+
+      // Moving oncoming River Raft / Stone Chariot gets blazing flame lanterns + river foam wake!
       const isMoving = ob.moving;
-      const pulse = isMoving ? 0.78 + 0.22 * Math.sin(time * 22) : 0.9;
+      const pulse = isMoving ? 0.78 + 0.22 * Math.sin(time * 22) : 0.85;
       for (const lx of [xL + 0.34, xR - 0.34]) {
         const hp = this.project(lx, 0.76, z0 - 0.02);
         if (!hp) continue;
         if (isMoving) {
-          const glow = this.ctx.createRadialGradient(hp.x, hp.y, 1, hp.x, hp.y, Math.max(8, 0.75 * hp.s));
-          glow.addColorStop(0, `rgba(255, 245, 175, ${0.9 * pulse})`);
-          glow.addColorStop(0.45, `rgba(255, 200, 70, ${0.38 * pulse})`);
-          glow.addColorStop(1, "rgba(255, 200, 70, 0)");
+          const glow = this.ctx.createRadialGradient(hp.x, hp.y, 1, hp.x, hp.y, Math.max(8, 0.85 * hp.s));
+          glow.addColorStop(0, `rgba(255, 224, 110, ${0.95 * pulse})`);
+          glow.addColorStop(0.45, `rgba(255, 130, 40, ${0.42 * pulse})`);
+          glow.addColorStop(1, "rgba(255, 130, 40, 0)");
           this.ctx.fillStyle = glow;
           this.ctx.beginPath();
-          this.ctx.arc(hp.x, hp.y, Math.max(8, 0.75 * hp.s), 0, Math.PI * 2);
+          this.ctx.arc(hp.x, hp.y, Math.max(8, 0.85 * hp.s), 0, Math.PI * 2);
           this.ctx.fill();
         }
-        this.ctx.fillStyle = isMoving ? "#fff9db" : "#ffe066";
-        this.ctx.strokeStyle = "#18283b";
+        this.ctx.fillStyle = isMoving ? "#fff3bf" : "#fcc419";
+        this.ctx.strokeStyle = "#3b2208";
         this.ctx.lineWidth = 1;
         this.ctx.beginPath();
-        this.ctx.arc(hp.x, hp.y, Math.max(2, 0.18 * hp.s), 0, Math.PI * 2);
+        this.ctx.arc(hp.x, hp.y, Math.max(2, 0.19 * hp.s), 0, Math.PI * 2);
         this.ctx.fill();
         this.ctx.stroke();
       }
-      // Subtle oncoming rail-warning chevrons right in front of moving trains
+      // Churning river wave-foam warning ahead of oncoming moving rafts/boulders!
       if (isMoving && ob.zStart < 72 && ob.zStart > 4) {
-        const blink = Math.sin(time * 26) > 0;
-        const chevCol = blink ? "rgba(255, 90, 90, 0.72)" : "rgba(255, 212, 59, 0.5)";
-        this.worldQuad([xL + 0.25, 0.06, z0 - 2.2], [xR - 0.25, 0.06, z0 - 2.2], [xR - 0.25, 0.06, z0 - 0.4], [xL + 0.25, 0.06, z0 - 0.4], chevCol);
+        const blink = Math.sin(time * 20) > 0;
+        const chevCol = blink ? "rgba(116, 235, 213, 0.72)" : "rgba(255, 196, 80, 0.56)";
+        this.worldQuad([xL + 0.18, 0.06, z0 - 2.4], [xR - 0.18, 0.06, z0 - 2.4], [xR - 0.18, 0.06, z0 - 0.35], [xL + 0.18, 0.06, z0 - 0.35], chevCol);
       }
     }
   }
 
   drawRamp(ob) {
+    // Mossy Ancient Stone / Log Climbable Ramp
     const cx = ob.lane * LANE_WIDTH;
     const xL = cx - TRAIN_HALF_W;
     const xR = cx + TRAIN_HALF_W;
@@ -817,17 +1067,15 @@ export class Renderer {
     const t0 = (z0 - ob.zStart) / (ob.zEnd - ob.zStart);
     const y0 = t0 * TRAIN_HEIGHT;
 
-    const baseCol = fogColor("#f59f00", (z0 + z1) * 0.5);
-    const sideCol = fogColor("#d9480f", (z0 + z1) * 0.5);
-    // Ramp deck
-    this.worldQuad([xL, y0, z0], [xR, y0, z0], [xR, TRAIN_HEIGHT, z1], [xL, TRAIN_HEIGHT, z1], baseCol, "#5c2b00", 1.2);
-    // Side walls of ramp
+    const baseCol = fogColor("#9c8462", (z0 + z1) * 0.5);
+    const sideCol = fogColor("#5c4f38", (z0 + z1) * 0.5);
+    this.worldQuad([xL, y0, z0], [xR, y0, z0], [xR, TRAIN_HEIGHT, z1], [xL, TRAIN_HEIGHT, z1], baseCol, "#3d311f", 1.2);
     if (this.camX < xL) {
       this.worldQuad([xL, 0, z0], [xL, y0, z0], [xL, TRAIN_HEIGHT, z1], [xL, 0, z1], sideCol);
     } else if (this.camX > xR) {
       this.worldQuad([xR, 0, z0], [xR, y0, z0], [xR, TRAIN_HEIGHT, z1], [xR, 0, z1], sideCol);
     }
-    // High-contrast chevron stripes guiding runner up
+    // Golden carved step chevrons guiding runner upward
     for (let i = 0; i < 4; i++) {
       const f0 = i / 4 + 0.05;
       const f1 = f0 + 0.1;
@@ -836,77 +1084,90 @@ export class Renderer {
       if (sz1 < z0) continue;
       const sy0 = f0 * TRAIN_HEIGHT + 0.02;
       const sy1 = f1 * TRAIN_HEIGHT + 0.02;
-      this.worldQuad([xL + 0.16, sy0, sz0], [xR - 0.16, sy0, sz0], [xR - 0.16, sy1, sz1], [xL + 0.16, sy1, sz1], fogColor("#fff9db", sz0));
+      this.worldQuad([xL + 0.16, sy0, sz0], [xR - 0.16, sy0, sz0], [xR - 0.16, sy1, sz1], [xL + 0.16, sy1, sz1], fogColor("#ffe066", sz0));
     }
   }
 
   drawLowBarrier(ob) {
-    const cx = ob.lane * LANE_WIDTH;
-    const z = ob.zStart;
-    if (z < this.camZ + 0.5) return;
-    const xL = cx - 1.0;
-    const xR = cx + 1.0;
-    const postCol = fogColor("#343a40", z);
-    const barCol = fogColor("#ff4d4f", z);
-    const stripeCol = fogColor("#ffffff", z);
-
-    // Steel legs
-    this.worldQuad([xL + 0.1, 0, z], [xL + 0.28, 0, z], [xL + 0.28, 1.22, z], [xL + 0.1, 1.22, z], postCol);
-    this.worldQuad([xR - 0.28, 0, z], [xR - 0.1, 0, z], [xR - 0.1, 1.22, z], [xR - 0.28, 1.22, z], postCol);
-    // Main striped warning plank (jump over!)
-    this.worldQuad([xL, 0.58, z], [xR, 0.58, z], [xR, 1.18, z], [xL, 1.18, z], barCol, "#1c1c1c", 1);
-    for (let i = 0; i < 4; i++) {
-      const sx = xL + 0.14 + i * 0.46;
-      this.worldQuad([sx, 0.59, z - 0.01], [sx + 0.22, 0.59, z - 0.01], [sx + 0.34, 1.17, z - 0.01], [sx + 0.12, 1.17, z - 0.01], stripeCol);
-    }
-    // Top cap
-    this.worldQuad([xL, 1.18, z], [xR, 1.18, z], [xR, 1.22, z + 0.2], [xL, 1.22, z + 0.2], fogColor("#ff8787", z));
-  }
-
-  drawHighBarrier(ob) {
+    // Mossy Fallen Jungle Log resting on carved stone blocks (JUMP OVER!)
     const cx = ob.lane * LANE_WIDTH;
     const z = ob.zStart;
     if (z < this.camZ + 0.5) return;
     const xL = cx - 1.05;
     const xR = cx + 1.05;
-    const postCol = fogColor("#2b3a4a", z);
-    const signCol = fogColor("#fcc419", z);
-    const redCol = fogColor("#e03131", z);
+    const stoneCol = fogColor("#78715a", z);
+    const barkCol = fogColor("#6e4226", z);
+    const mossCol = fogColor("#52b788", z);
+    const vineGold = fogColor("#ffd43b", z);
 
-    // Tall outer legs (clear gap underneath to roll through!)
-    this.worldQuad([xL, 0, z], [xL + 0.18, 0, z], [xL + 0.18, 2.75, z], [xL, 2.75, z], postCol);
-    this.worldQuad([xR - 0.18, 0, z], [xR, 0, z], [xR, 2.75, z], [xR - 0.18, 2.75, z], postCol);
-    // Overhead warning board (bottom at y = 1.26)
-    this.worldQuad([xL - 0.04, 1.26, z], [xR + 0.04, 1.26, z], [xR + 0.04, 2.38, z], [xL - 0.04, 2.38, z], signCol, "#1c1c1c", 1.2);
-    this.worldQuad([xL + 0.1, 1.38, z - 0.01], [xR - 0.1, 1.38, z - 0.01], [xR - 0.1, 1.56, z - 0.01], [xL + 0.1, 1.56, z - 0.01], redCol);
-    this.worldQuad([xL + 0.1, 2.08, z - 0.01], [xR - 0.1, 2.08, z - 0.01], [xR - 0.1, 2.26, z - 0.01], [xL + 0.1, 2.26, z - 0.01], redCol);
+    // Mossy rock pedestals holding the fallen log
+    this.worldQuad([xL + 0.06, 0, z], [xL + 0.34, 0, z], [xL + 0.34, 0.85, z], [xL + 0.06, 0.85, z], stoneCol, "#2c281c", 1);
+    this.worldQuad([xR - 0.34, 0, z], [xR - 0.06, 0, z], [xR - 0.06, 0.85, z], [xR - 0.34, 0.85, z], stoneCol, "#2c281c", 1);
+    // Thick fallen teakwood log across lane
+    this.worldQuad([xL, 0.42, z], [xR, 0.42, z], [xR, 1.12, z], [xL, 1.12, z], barkCol, "#2e1a0c", 1.2);
+    // Lush green moss cap along top edge + glowing golden warning vine wraps
+    this.worldQuad([xL + 0.05, 0.96, z - 0.01], [xR - 0.05, 0.96, z - 0.01], [xR - 0.05, 1.18, z + 0.14], [xL + 0.05, 1.18, z + 0.14], mossCol);
+    for (const vx of [cx - 0.52, cx + 0.32]) {
+      this.worldQuad([vx, 0.43, z - 0.015], [vx + 0.2, 0.43, z - 0.015], [vx + 0.32, 1.12, z - 0.015], [vx + 0.12, 1.12, z - 0.015], vineGold);
+    }
+  }
 
-    // Crisp down-arrow hint right on the sign
-    const pMid = this.project(cx, 1.82, z - 0.02);
+  drawHighBarrier(ob) {
+    // Ta Prohm Stone Gate with Low-Hanging Twisted Branch & Draped Vines (ROLL UNDER!)
+    const cx = ob.lane * LANE_WIDTH;
+    const z = ob.zStart;
+    if (z < this.camZ + 0.5) return;
+    const xL = cx - 1.08;
+    const xR = cx + 1.08;
+    const stoneCol = fogColor("#857a62", z);
+    const branchCol = fogColor("#5e3a1f", z);
+    const mossCol = fogColor("#40916c", z);
+    const leafHi = fogColor("#74c69d", z);
+
+    // Ancient stone gate posts
+    this.worldQuad([xL, 0, z], [xL + 0.24, 0, z], [xL + 0.24, 2.8, z], [xL, 2.8, z], stoneCol, "#2c281c", 1);
+    this.worldQuad([xR - 0.24, 0, z], [xR, 0, z], [xR, 2.8, z], [xR - 0.24, 2.8, z], stoneCol, "#2c281c", 1);
+    // Thick mossy overhanging branch (clear gap underneath y < 1.26 to roll through!)
+    this.worldQuad([xL - 0.08, 1.26, z], [xR + 0.08, 1.26, z], [xR + 0.08, 2.38, z], [xL - 0.08, 2.38, z], branchCol, "#29180a", 1.2);
+    // Lush green leaf cluster atop branch
+    this.worldQuad([xL - 0.1, 2.1, z - 0.01], [xR + 0.1, 2.1, z - 0.01], [xR + 0.1, 2.52, z - 0.01], [xL - 0.1, 2.52, z - 0.01], mossCol);
+    this.worldQuad([xL + 0.15, 2.22, z - 0.02], [xR - 0.15, 2.22, z - 0.02], [xR - 0.15, 2.45, z - 0.02], [xL + 0.15, 2.45, z - 0.02], leafHi);
+
+    // Clear golden down-arrow hint on branch so players immediately know to ROLL UNDER
+    const pMid = this.project(cx, 1.72, z - 0.03);
     if (pMid && pMid.s > 16) {
       const c = this.ctx;
-      const r = 0.22 * pMid.s;
-      c.fillStyle = "#122033";
+      const r = 0.23 * pMid.s;
+      c.fillStyle = "#ffe066";
+      c.strokeStyle = "#2b1c0e";
+      c.lineWidth = 2;
       c.beginPath();
       c.moveTo(pMid.x - r, pMid.y - r * 0.45);
       c.lineTo(pMid.x + r, pMid.y - r * 0.45);
       c.lineTo(pMid.x, pMid.y + r * 0.72);
       c.closePath();
       c.fill();
+      c.stroke();
     }
   }
 
   drawTallBarrier(ob) {
+    // Ruined Angkor Pillar Wrapped in Giant Ta Prohm Banyan Roots (dodge left/right!)
     const cx = ob.lane * LANE_WIDTH;
     const z = ob.zStart;
     if (z < this.camZ + 0.5) return;
     const xL = cx - 1.02;
     const xR = cx + 1.02;
-    const col = fogColor("#e03131", z);
-    const stripe = fogColor("#fff9db", z);
-    this.worldQuad([xL, 0, z], [xR, 0, z], [xR, 2.25, z], [xL, 2.25, z], col, "#221", 1.2);
-    this.worldQuad([xL + 0.14, 0.35, z - 0.01], [xR - 0.14, 0.35, z - 0.01], [xR - 0.14, 0.85, z - 0.01], [xL + 0.14, 0.85, z - 0.01], stripe);
-    this.worldQuad([xL + 0.14, 1.35, z - 0.01], [xR - 0.14, 1.35, z - 0.01], [xR - 0.14, 1.85, z - 0.01], [xL + 0.14, 1.85, z - 0.01], stripe);
+    const stoneCol = fogColor("#8a7e66", z);
+    const rootCol = fogColor("#c4b18e", z);
+    const mossCol = fogColor("#40916c", z);
+
+    this.worldQuad([xL, 0, z], [xR, 0, z], [xR, 2.38, z], [xL, 2.38, z], stoneCol, "#2b2418", 1.3);
+    // Lush moss crown
+    this.worldQuad([xL - 0.08, 2.1, z - 0.01], [xR + 0.08, 2.1, z - 0.01], [xR + 0.08, 2.48, z - 0.01], [xL - 0.08, 2.48, z - 0.01], mossCol);
+    // Pale sweeping Ta Prohm tree roots gripping the stone pillar!
+    this.worldQuad([xL + 0.14, 0, z - 0.02], [xL + 0.42, 0, z - 0.02], [cx + 0.18, 2.15, z - 0.02], [cx - 0.16, 2.15, z - 0.02], rootCol, "#4a3d2b", 0.9);
+    this.worldQuad([xR - 0.44, 0, z - 0.02], [xR - 0.16, 0, z - 0.02], [cx + 0.04, 1.9, z - 0.02], [cx - 0.22, 1.9, z - 0.02], rootCol, "#4a3d2b", 0.9);
   }
 
   drawCoin(coin, time) {
